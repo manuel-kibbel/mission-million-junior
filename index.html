@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1020">
+<title>Mission Million Junior</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Startbildschirm -->
+  <section id="start" class="screen">
+    <h1 class="logo">Mission<br><span>Million</span> 💰</h1>
+    <div class="junior">Junior</div>
+    <p class="sub">Spar auf deine Wünsche, hab Spaß und viele Freunde!</p>
+    <div class="wahl">
+      <button class="figurwahl" data-figur="lena"><img src="bilder/lena_08.webp" alt="Lena"><b>Lena</b></button>
+      <button class="figurwahl" data-figur="ben"><img src="bilder/ben_08.webp" alt="Ben"><b>Ben</b></button>
+    </div>
+    <label class="namefeld">Wie heißt du im Spiel?<input id="nameEingabe" maxlength="14" placeholder="Name"></label>
+    <button id="losBtn" class="btn gross">Leben starten ▶</button>
+    <button id="weiterBtn" class="btn zweit hidden">Weiterspielen</button>
+    <button class="btn zweit bestenBtn">🏆 Bestenliste</button>
+  </section>
+
+  <!-- Spielbildschirm -->
+  <section id="spiel" class="screen hidden">
+    <header class="kopf">
+      <button id="avatarBtn" class="avatar" aria-label="Figur groß zeigen"><img id="avatarImg" alt=""></button>
+      <div class="kopftext">
+        <div class="name" id="kName">Lena</div>
+        <div class="info" id="kInfo">8 Jahre · Januar</div>
+        <div class="runde" id="kRunde">Monat 1 von 120</div>
+      </div>
+      <button id="zahnradBtn" class="zahnrad" aria-label="Einstellungen">⚙️</button>
+    </header>
+
+    <div class="balken">
+      <div class="bz"><span>💶 Mein Geld</span><b id="bVerm">0 €</b></div>
+      <div class="bar"><i id="barVerm" class="geld"></i><em class="ziel">1 Mio.</em></div>
+      <div class="zwei">
+        <div><div class="bz"><span>😊 Laune</span><b id="bLaune">80</b></div><div class="bar"><i id="barLaune" class="laune"></i></div></div>
+        <div><div class="bz"><span>👫 Freunde</span><b id="bGes">5 Freunde</b></div><div class="bar"><i id="barGes" class="freunde"></i></div></div>
+      </div>
+    </div>
+
+    <div id="zimmer" class="zimmer">
+      <div class="wand"></div>
+      <div class="fenster" id="fenster"><span id="fensterWetter"></span></div>
+      <div class="regal"></div>
+      <div class="kal" id="kal"><span id="kalM">Jan</span><b id="kalJ">8</b><small>Jahre</small></div>
+      <div class="boden"></div>
+      <div id="dinge" class="dinge"></div>
+      <div id="figurBox" class="figurbox"><div id="stimmung" class="stimmung"></div><img id="figurImg" alt=""></div>
+      <div id="schweber" class="schweber"></div>
+      <div id="blasen" class="blasen"></div>
+    </div>
+    <button id="wunschLeiste" class="wunschleiste"></button>
+    <div id="traumZeile" class="traumzeile hidden"></div>
+    <main id="buehne"></main>
+  </section>
+
+  <!-- Ende -->
+  <section id="ende" class="screen hidden"></section>
+
+  <!-- Overlays -->
+  <div id="figurGross" class="overlay hidden"><div class="figurkarte"><img id="figurGrossImg" alt=""><div id="figurGrossText"></div><button class="btn zu">Schließen</button></div></div>
+  <div id="einstellungen" class="overlay hidden">
+    <div class="panel">
+      <h2>⚙️ Einstellungen</h2>
+      <label class="schalter"><input type="checkbox" id="optHinweise" checked> Hinweise beim Antippen zeigen</label>
+      <label class="schalter"><input type="checkbox" id="optTon" checked> Ton an</label>
+      <button class="btn zweit bestenBtn">🏆 Bestenliste</button>
+      <button id="erfolgeBtn" class="btn zweit">🏅 Erfolge</button>
+      <button id="lebenslaufBtn" class="btn zweit">📜 Lebenslauf</button>
+      <button id="neuBtn" class="btn warn">Neues Leben starten</button>
+      <button class="btn zu">Zurück zum Spiel</button>
+      <p class="klein">Mission Million Junior · Version 1.2 · Alles bleibt auf diesem Gerät.</p>
+    </div>
+  </div>
+  <div id="besten" class="overlay hidden"><div class="panel" id="bestenInhalt"></div></div>
+  <div id="wunschWahl" class="overlay hidden"><div class="panel" id="wunschInhalt"></div></div>
+  <div id="erfolgeListe" class="overlay hidden"><div class="panel" id="erfolgeInhalt"></div></div>
+  <div id="party" class="overlay hidden"><div class="panel party" id="partyInhalt"></div></div>
+  <div id="toasts" class="toasts"></div>
+  <div id="konfetti" class="konfetti"></div>
+  <div id="lebenslauf" class="overlay hidden"><div class="panel" id="lebenslaufInhalt"></div></div>
+</div>
+<script src="engine.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

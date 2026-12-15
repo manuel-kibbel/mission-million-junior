@@ -1,0 +1,4212 @@
+{
+  "_info": "Mission Million – Datendatei. Alle Zahlen und Karten hier ändern, ohne Code anzufassen. Aufbau siehe CLAUDE.md (Abschnitt Datendatei).",
+  "regeln": {
+    "startAlter": 8,
+    "endAlterPrototyp": 18,
+    "ziel": 1000000,
+    "taschengeld": {
+      "8": 15,
+      "9": 15,
+      "10": 18,
+      "11": 20,
+      "12": 23,
+      "13": 25,
+      "14": 30,
+      "15": 35,
+      "16": 45,
+      "17": 50
+    },
+    "kartenChance": {
+      "8": 0.5,
+      "10": 0.6,
+      "12": 0.65,
+      "14": 0.7,
+      "16": 0.75,
+      "17": 0.8
+    },
+    "standardPause": 18,
+    "etfRenditeJahr": 0.07,
+    "etfSchwankungJahr": 0.15,
+    "rueckzahlAnteil": 0.5,
+    "startLaune": 80,
+    "startGesundheit": 100,
+    "launeZiel": 65,
+    "gesundheitZiel": 95,
+    "rot": 25,
+    "drift": 0.08,
+    "gesundheitDrift": 0.03,
+    "notbremse": 150,
+    "regelLaune": {
+      "sparen": 0,
+      "halb": 1,
+      "ausgeben": 2
+    },
+    "hartGewicht": {
+      "8": 0.6,
+      "10": 0.9,
+      "12": 1.1,
+      "14": 1.4,
+      "16": 1.7
+    },
+    "schonzeit": 6,
+    "verzichtMax": 16,
+    "halbMax": 16,
+    "wunschLaune": 100,
+    "startFreunde": 50,
+    "freundeZiel": 50,
+    "freundeDrift": 0.05,
+    "freundeAusgeben": 4,
+    "freundeHalb": 2,
+    "freundeProDing": 0.25,
+    "freundeZimmerMax": 3,
+    "freundeVerzichtMax": 4,
+    "kiosk": {
+      "8": [
+        {
+          "id": "lolli",
+          "emoji": "🍭",
+          "name": "Lolli",
+          "preis": 1,
+          "laune": 1,
+          "freunde": 0
+        },
+        {
+          "id": "sammelkarten",
+          "emoji": "🃏",
+          "name": "Sammelkarten",
+          "preis": 3,
+          "laune": 3,
+          "freunde": 0
+        },
+        {
+          "id": "comic",
+          "emoji": "📒",
+          "name": "Comic",
+          "preis": 4,
+          "laune": 4,
+          "freunde": 0
+        },
+        {
+          "id": "schleim",
+          "emoji": "🧪",
+          "name": "Glibber-Schleim",
+          "preis": 5,
+          "laune": 5,
+          "freunde": 0
+        },
+        {
+          "id": "eisfreund",
+          "emoji": "🍦",
+          "name": "Eis mit Freund",
+          "preis": 4,
+          "laune": 2,
+          "freunde": 5
+        },
+        {
+          "id": "einladen",
+          "emoji": "🎈",
+          "name": "Freunde einladen",
+          "preis": 6,
+          "laune": 3,
+          "freunde": 8
+        }
+      ],
+      "10": [
+        {
+          "id": "schoki",
+          "emoji": "🍫",
+          "name": "Schoki",
+          "preis": 2,
+          "laune": 2,
+          "freunde": 0
+        },
+        {
+          "id": "sammelkarten",
+          "emoji": "🃏",
+          "name": "Sammelkarten",
+          "preis": 3,
+          "laune": 3,
+          "freunde": 0
+        },
+        {
+          "id": "magazin",
+          "emoji": "📖",
+          "name": "Magazin",
+          "preis": 5,
+          "laune": 4,
+          "freunde": 0
+        },
+        {
+          "id": "fidget",
+          "emoji": "🪀",
+          "name": "Fidget-Spielzeug",
+          "preis": 6,
+          "laune": 5,
+          "freunde": 0
+        },
+        {
+          "id": "freibad",
+          "emoji": "🏊",
+          "name": "Freibad mit Freunden",
+          "preis": 5,
+          "laune": 3,
+          "freunde": 6
+        },
+        {
+          "id": "pommes",
+          "emoji": "🍟",
+          "name": "Pommes mit Freunden",
+          "preis": 6,
+          "laune": 3,
+          "freunde": 7
+        }
+      ],
+      "12": [
+        {
+          "id": "chips",
+          "emoji": "🥔",
+          "name": "Chips",
+          "preis": 2,
+          "laune": 2,
+          "freunde": 0
+        },
+        {
+          "id": "bubbletea",
+          "emoji": "🥤",
+          "name": "Bubble Tea",
+          "preis": 5,
+          "laune": 4,
+          "freunde": 0
+        },
+        {
+          "id": "glitzer",
+          "emoji": "💅",
+          "name": "Glitzer & Gel",
+          "preis": 5,
+          "laune": 4,
+          "freunde": 0
+        },
+        {
+          "id": "skin",
+          "emoji": "🎮",
+          "name": "Skin im Spiel",
+          "preis": 8,
+          "laune": 6,
+          "freunde": 0
+        },
+        {
+          "id": "pizza",
+          "emoji": "🍕",
+          "name": "Pizza teilen",
+          "preis": 8,
+          "laune": 4,
+          "freunde": 8
+        },
+        {
+          "id": "kino",
+          "emoji": "🎬",
+          "name": "Kino mit Freunden",
+          "preis": 10,
+          "laune": 5,
+          "freunde": 10
+        }
+      ],
+      "14": [
+        {
+          "id": "eistee",
+          "emoji": "🧃",
+          "name": "Eistee",
+          "preis": 2,
+          "laune": 2,
+          "freunde": 0
+        },
+        {
+          "id": "burger",
+          "emoji": "🍔",
+          "name": "Burger",
+          "preis": 7,
+          "laune": 5,
+          "freunde": 0
+        },
+        {
+          "id": "zubehoer",
+          "emoji": "🎧",
+          "name": "Handy-Zubehör",
+          "preis": 10,
+          "laune": 6,
+          "freunde": 0
+        },
+        {
+          "id": "tshirt",
+          "emoji": "👕",
+          "name": "T-Shirt",
+          "preis": 15,
+          "laune": 8,
+          "freunde": 0
+        },
+        {
+          "id": "bowling",
+          "emoji": "🎳",
+          "name": "Bowling",
+          "preis": 12,
+          "laune": 6,
+          "freunde": 10
+        },
+        {
+          "id": "kinopop",
+          "emoji": "🍿",
+          "name": "Kino + Popcorn",
+          "preis": 15,
+          "laune": 7,
+          "freunde": 12
+        }
+      ],
+      "16": [
+        {
+          "id": "energy",
+          "emoji": "⚡",
+          "name": "Energy-Drink",
+          "preis": 2,
+          "laune": 2,
+          "freunde": 0
+        },
+        {
+          "id": "doener",
+          "emoji": "🥙",
+          "name": "Döner",
+          "preis": 7,
+          "laune": 5,
+          "freunde": 0
+        },
+        {
+          "id": "spielsale",
+          "emoji": "🎮",
+          "name": "Spiel im Sale",
+          "preis": 20,
+          "laune": 10,
+          "freunde": 0
+        },
+        {
+          "id": "klamotten",
+          "emoji": "👟",
+          "name": "Klamotten",
+          "preis": 30,
+          "laune": 14,
+          "freunde": 0
+        },
+        {
+          "id": "party",
+          "emoji": "🎉",
+          "name": "Party-Eintritt",
+          "preis": 15,
+          "laune": 8,
+          "freunde": 12
+        },
+        {
+          "id": "essen",
+          "emoji": "🍽️",
+          "name": "Essen gehen",
+          "preis": 20,
+          "laune": 9,
+          "freunde": 14
+        }
+      ]
+    },
+    "traeume": [
+      {
+        "id": "reise",
+        "emoji": "✈️",
+        "name": "Abschlussreise mit Freunden",
+        "preis": 800,
+        "text": "Eine Woche Sonne mit deinen Leuten."
+      },
+      {
+        "id": "pc",
+        "emoji": "💻",
+        "name": "Gaming-PC",
+        "preis": 1200,
+        "text": "Dein eigener Rechner zum Zocken und Lernen."
+      },
+      {
+        "id": "roller",
+        "emoji": "🛵",
+        "name": "Roller + Führerschein",
+        "preis": 2000,
+        "text": "Endlich unabhängig unterwegs."
+      },
+      {
+        "id": "auto",
+        "emoji": "🚗",
+        "name": "Auto-Führerschein",
+        "preis": 3000,
+        "text": "Der große Traum: selbst Auto fahren."
+      }
+    ],
+    "sterneLaune": 50,
+    "sterneFreunde": 5
+  },
+  "karten": [
+    {
+      "id": "S01",
+      "typ": "Alltag",
+      "emoji": "💰",
+      "titel": "Taschengeld!",
+      "text": "Dein Taschengeld ist da: {taschengeld} €. Was machst du ab jetzt jeden Monat damit?",
+      "alter": [
+        8,
+        17
+      ],
+      "aus": true,
+      "_aus": "Seit 15.12. ersetzt durch die Rest-Entscheidung jeden Monat im Kontoauszug",
+      "antworten": [
+        {
+          "text": "Alles in die Spardose 🐷",
+          "art": "sparen",
+          "hinweis": "Nichts gekauft, aber dein Sparschwein wird jeden Monat schwerer.",
+          "eff": {
+            "regel": "sparen"
+          }
+        },
+        {
+          "text": "Alles ausgeben 🍭",
+          "art": "ausgeben",
+          "hinweis": "Macht Spaß (Laune +). Hält genau bis zum nächsten Monat.",
+          "eff": {
+            "regel": "ausgeben",
+            "laune": 5
+          }
+        },
+        {
+          "text": "Halb und halb ⚖️",
+          "art": "vernunft",
+          "hinweis": "Ein bisschen Spaß, ein bisschen Zukunft.",
+          "eff": {
+            "regel": "halb",
+            "laune": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "typ": "Bonus",
+      "emoji": "🎂",
+      "titel": "Omas Geburtstagsgeld",
+      "text": "Alles Gute! Oma schenkt dir {betrag} € zum Geburtstag!",
+      "alter": [
+        8,
+        12
+      ],
+      "geburtstag": true,
+      "gewicht": 6,
+      "pause": 11,
+      "antworten": [
+        {
+          "text": "Was Schönes kaufen 🎁",
+          "art": "ausgeben",
+          "hinweis": "Riesenfreude, aber nach 2 Monaten ist das Neue nicht mehr neu.",
+          "eff": {
+            "rein": "$betrag",
+            "label": "Geburtstagsgeld von Oma",
+            "geld": "-$betrag",
+            "laune": 12,
+            "spaeter": {
+              "in": 2,
+              "text": "Das Geburtstagsgeschenk liegt jetzt in der Ecke …",
+              "eff": {
+                "laune": -6
+              }
+            },
+            "freunde": 2
+          }
+        },
+        {
+          "text": "Alles in die Spardose 🐷",
+          "art": "sparen",
+          "hinweis": "Damit kommst du deinem nächsten großen Wunsch ein gutes Stück näher.",
+          "eff": {
+            "rein": "$betrag",
+            "label": "Geburtstagsgeld von Oma",
+            "sparen": "$betrag",
+            "laune": -2
+          }
+        },
+        {
+          "text": "Halb und halb ⚖️",
+          "art": "vernunft",
+          "hinweis": "{halb} € Spaß, {halb} € für später.",
+          "eff": {
+            "rein": "$betrag",
+            "label": "Geburtstagsgeld von Oma",
+            "geld": "-$halb",
+            "sparen": "$halb",
+            "laune": 6,
+            "freunde": 1
+          }
+        }
+      ],
+      "staffel": {
+        "8": {
+          "betrag": 20,
+          "halb": 10
+        },
+        "10": {
+          "betrag": 30,
+          "halb": 15
+        },
+        "12": {
+          "betrag": 50,
+          "halb": 25
+        }
+      }
+    },
+    {
+      "id": "S03",
+      "typ": "Falle",
+      "emoji": "🎁",
+      "titel": "Die blinkende Schatzkiste",
+      "text": "Im Handyspiel blinkt eine Schatzkiste für 4,99 €. Was ist wohl drin?",
+      "alter": [
+        10,
+        13
+      ],
+      "gewicht": 1,
+      "antworten": [
+        {
+          "text": "Kaufen!",
+          "art": "zocken",
+          "hinweis": "Was drin ist, ist Zufall. Meistens nichts Tolles.",
+          "eff": {
+            "geld": -5,
+            "zufall": [
+              {
+                "p": 0.8,
+                "text": "Nur ein grauer Hut. Schade um die 5 €.",
+                "eff": {
+                  "laune": -3
+                }
+              },
+              {
+                "p": 0.2,
+                "text": "Ein goldenes Schwert! Die Freude hält zwei Tage.",
+                "eff": {
+                  "laune": 3
+                }
+              }
+            ],
+            "flag": {
+              "zockt": true
+            }
+          }
+        },
+        {
+          "text": "Nein danke",
+          "art": "vernunft",
+          "hinweis": "Die 5 € bleiben bei dir.",
+          "eff": {}
+        },
+        {
+          "text": "Erst Mama fragen",
+          "art": "vernunft",
+          "hinweis": "Mama sagt wahrscheinlich nein (Laune −2), aber kein Geld weg.",
+          "eff": {
+            "laune": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "typ": "Kette",
+      "emoji": "🛹",
+      "titel": "Das Skateboard",
+      "text": "Du wünschst dir ein Skateboard für 80 €.",
+      "alter": [
+        9,
+        12
+      ],
+      "einmal": true,
+      "gewicht": 1,
+      "antworten": [
+        {
+          "text": "Darauf sparen (5 Monate)",
+          "art": "sparen",
+          "hinweis": "Warten fühlt sich lang an, aber du schaffst es selbst.",
+          "eff": {
+            "folge": {
+              "karte": "S04b",
+              "in": 5
+            }
+          }
+        },
+        {
+          "text": "Zum Geburtstag wünschen",
+          "art": "sparen",
+          "hinweis": "Kostet nichts, aber du musst lange warten.",
+          "eff": {
+            "laune": -3
+          }
+        },
+        {
+          "text": "Gebraucht vom Flohmarkt (30 €)",
+          "art": "zocken",
+          "hinweis": "Günstig, aber 50 % Risiko: Die Rollen sind kaputt.",
+          "eff": {
+            "geld": -30,
+            "zufall": [
+              {
+                "p": 0.5,
+                "text": "Läuft super! Schnäppchen!",
+                "eff": {
+                  "laune": 12
+                }
+              },
+              {
+                "p": 0.5,
+                "text": "Die Rollen sind kaputt. Neue kosten 15 €.",
+                "eff": {
+                  "geld": -15,
+                  "laune": 4
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "S04b",
+      "typ": "Kette",
+      "emoji": "🛹",
+      "titel": "Geschafft!",
+      "nurFolge": true,
+      "text": "Fünf Monate sind um. Hast du genug für das Skateboard (80 €) gespart?",
+      "antworten": [
+        {
+          "text": "Kaufen! 🛹",
+          "art": "ausgeben",
+          "hinweis": "Selbst erspart fühlt sich doppelt gut an.",
+          "eff": {
+            "geld": -80,
+            "laune": 20,
+            "text": "Dein eigenes, selbst erspartes Skateboard. Stolz!",
+            "ding": {
+              "id": "skateboard",
+              "emoji": "🛹",
+              "name": "Skateboard"
+            }
+          }
+        },
+        {
+          "text": "Doch lieber das Geld behalten",
+          "art": "sparen",
+          "hinweis": "Auch okay: Wünsche ändern sich manchmal.",
+          "eff": {
+            "laune": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "typ": "Bonus",
+      "emoji": "🍾",
+      "titel": "Pfandflaschen",
+      "text": "Du sammelst Pfandflaschen im Park: 5 € Pfand!",
+      "alter": [
+        8,
+        12
+      ],
+      "gewicht": 1,
+      "antworten": [
+        {
+          "text": "Sparen 🐷",
+          "art": "sparen",
+          "hinweis": "Kleinvieh macht auch Mist.",
+          "eff": {
+            "rein": 5,
+            "label": "Pfand",
+            "sparen": 5,
+            "laune": -1
+          }
+        },
+        {
+          "text": "Eis für dich und deinen Freund 🍦",
+          "art": "ausgeben",
+          "hinweis": "Zusammen Eis essen macht froh.",
+          "eff": {
+            "rein": 5,
+            "label": "Pfand",
+            "geld": -5,
+            "laune": 6,
+            "freunde": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "typ": "Kette",
+      "emoji": "🤝",
+      "titel": "{freund} braucht Geld",
+      "text": "{freund} fragt, ob du {ihm} {betrag} € leihst, {grund}.",
+      "alter": [
+        8,
+        12
+      ],
+      "gewicht": 1,
+      "antworten": [
+        {
+          "text": "Leihen",
+          "art": "vernunft",
+          "hinweis": "Die meisten geben es zurück. Die meisten.",
+          "eff": {
+            "geld": "-$betrag",
+            "zufall": [
+              {
+                "p": 0.7,
+                "eff": {
+                  "spaeter": {
+                    "in": 1,
+                    "text": "{freund} gibt dir die {betrag} € zurück. Ehrensache!",
+                    "eff": {
+                      "rein": "$betrag",
+                      "label": "{freund} zahlt zurück",
+                      "laune": 2
+                    }
+                  }
+                }
+              },
+              {
+                "p": 0.3,
+                "eff": {
+                  "spaeter": {
+                    "in": 2,
+                    "text": "{freund} hat die {betrag} € wohl vergessen …",
+                    "eff": {
+                      "laune": -3
+                    }
+                  }
+                }
+              }
+            ],
+            "freunde": 4
+          }
+        },
+        {
+          "text": "Nein",
+          "art": "sparen",
+          "hinweis": "Dein Geld bleibt da, aber {freund} ist vielleicht eingeschnappt.",
+          "eff": {
+            "laune": -4,
+            "freunde": -5
+          }
+        },
+        {
+          "text": "2 € schenken",
+          "art": "ausgeben",
+          "hinweis": "Geschenkt ist geschenkt: kein Ärger ums Zurückzahlen.",
+          "eff": {
+            "geld": -2,
+            "laune": 3,
+            "freunde": 3
+          }
+        }
+      ],
+      "pause": 8,
+      "varianten": [
+        {
+          "freund": "Tim",
+          "ihm": "ihm",
+          "betrag": 5,
+          "grund": "für ein Eis im Freibad"
+        },
+        {
+          "freund": "Mia",
+          "ihm": "ihr",
+          "betrag": 3,
+          "grund": "weil sie ihr Pausengeld vergessen hat"
+        },
+        {
+          "freund": "Jonas",
+          "ihm": "ihm",
+          "betrag": 8,
+          "grund": "für ein Sammelalbum"
+        },
+        {
+          "freund": "Sophie",
+          "ihm": "ihr",
+          "betrag": 6,
+          "grund": "für das Kino mit der Klasse"
+        },
+        {
+          "freund": "Ali",
+          "ihm": "ihm",
+          "betrag": 4,
+          "grund": "für ein Geschenk für seine Mama"
+        },
+        {
+          "freund": "Emma",
+          "ihm": "ihr",
+          "betrag": 10,
+          "grund": "für neue Glitzerstifte"
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "typ": "Alltag",
+      "emoji": "🍬",
+      "titel": "Der Kiosk ruft",
+      "text": "Auf dem Schulweg liegt ein Kiosk voller Süßigkeiten. Jeden Tag eine Tüte für 60 Cent?",
+      "alter": [
+        8,
+        12
+      ],
+      "gewicht": 1,
+      "antworten": [
+        {
+          "text": "Ja, jeden Tag! 🍬",
+          "art": "ausgeben",
+          "hinweis": "60 Cent klingt wenig, sind aber 12 € im Monat. Das ist fast dein ganzes Taschengeld!",
+          "eff": {
+            "laufend": {
+              "id": "kiosk",
+              "name": "Süßigkeiten jeden Tag",
+              "betrag": -12,
+              "monate": 6,
+              "laune": 1,
+              "gesundheit": -1
+            }
+          }
+        },
+        {
+          "text": "Nur freitags",
+          "art": "vernunft",
+          "hinweis": "Etwa 3 € im Monat. Freitag wird zum Naschtag!",
+          "eff": {
+            "laufend": {
+              "id": "kiosk",
+              "name": "Süßigkeiten freitags",
+              "betrag": -3,
+              "monate": 6,
+              "laune": 0.5
+            }
+          }
+        },
+        {
+          "text": "Nein, Obst von zu Hause 🍎",
+          "art": "sparen",
+          "hinweis": "Kostet nichts und ist gesund.",
+          "eff": {
+            "gesundheit": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "typ": "Falle",
+      "emoji": "🃏",
+      "titel": "Glitzerkarten-Fieber",
+      "text": "Sammelkarten-Päckchen, 3 € das Stück. Die Glitzerkarte steckt nur in 1 von 50. Dein Herz klopft.",
+      "alter": [
+        8,
+        11
+      ],
+      "gewicht": 1,
+      "antworten": [
+        {
+          "text": "Ein Päckchen",
+          "art": "ausgeben",
+          "hinweis": "3 € für ein bisschen Spannung. Meistens sind es Karten, die du schon hast.",
+          "eff": {
+            "geld": -3,
+            "zufall": [
+              {
+                "p": 0.02,
+                "text": "WAS?! Die Glitzerkarte! Unglaubliches Glück!",
+                "eff": {
+                  "laune": 20
+                }
+              },
+              {
+                "p": 0.98,
+                "text": "Lauter Doppelte. Na ja.",
+                "eff": {
+                  "laune": 1
+                }
+              }
+            ]
+          }
+        },
+        {
+          "text": "Gleich fünf Päckchen!",
+          "art": "zocken",
+          "hinweis": "15 € weg. Auch bei 5 Päckchen ist die Glitzerkarte sehr wahrscheinlich nicht dabei. Die Hersteller verdienen am Zufall.",
+          "eff": {
+            "geld": -15,
+            "zufall": [
+              {
+                "p": 0.1,
+                "text": "Die Glitzerkarte! Aber 15 € dafür …",
+                "eff": {
+                  "laune": 15
+                }
+              },
+              {
+                "p": 0.9,
+                "text": "Wieder keine Glitzerkarte. 15 € weg.",
+                "eff": {
+                  "laune": -4
+                }
+              }
+            ]
+          }
+        },
+        {
+          "text": "Mit Freunden tauschen",
+          "art": "sparen",
+          "hinweis": "Kostenlos und macht zusammen Spaß.",
+          "eff": {
+            "laune": 3,
+            "freunde": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "typ": "Alltag",
+      "emoji": "🚌",
+      "titel": "Klassenfahrt",
+      "text": "Klassenfahrt! Mama und Papa geben dir 30 € Taschengeld mit.",
+      "alter": [
+        9,
+        12
+      ],
+      "einmal": true,
+      "gewicht": 1,
+      "antworten": [
+        {
+          "text": "Alles für Andenken",
+          "art": "ausgeben",
+          "hinweis": "Laune +10, und ein Schneekugel-Souvenir.",
+          "eff": {
+            "rein": 30,
+            "geld": -30,
+            "laune": 10,
+            "ding": {
+              "id": "andenken",
+              "emoji": "🗿",
+              "name": "Andenken von der Klassenfahrt"
+            },
+            "freunde": 3
+          }
+        },
+        {
+          "text": "Die Hälfte zurückbringen",
+          "art": "vernunft",
+          "hinweis": "Ein Andenken und 15 € fürs Sparschwein.",
+          "eff": {
+            "rein": 30,
+            "geld": -15,
+            "sparen": 15,
+            "laune": 5,
+            "freunde": 2
+          }
+        },
+        {
+          "text": "Alles zurückbringen",
+          "art": "sparen",
+          "hinweis": "30 € gespart, aber andere hatten mehr Spaß (Laune −5).",
+          "eff": {
+            "rein": 30,
+            "sparen": 30,
+            "laune": -5
+          }
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "typ": "Side-Hustle",
+      "emoji": "🧸",
+      "titel": "Flohmarkt",
+      "text": "Flohmarkt mit Mama und Papa: Du verkaufst alte Spielsachen für 15 €.",
+      "alter": [
+        8,
+        12
+      ],
+      "gewicht": 1,
+      "antworten": [
+        {
+          "text": "Mitmachen",
+          "art": "arbeiten",
+          "hinweis": "+15 €, aber dein alter Teddy ist weg.",
+          "eff": {
+            "rein": 15,
+            "label": "Flohmarkt",
+            "laune": -1
+          }
+        },
+        {
+          "text": "Nein, die bleiben",
+          "art": "ausgeben",
+          "hinweis": "Alles bleibt, kein Geld.",
+          "eff": {}
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "typ": "Side-Hustle",
+      "emoji": "🌱",
+      "titel": "Rasenmähen",
+      "text": "Der Nachbar bietet dir 5 € pro Woche fürs Rasenmähen.",
+      "alter": [
+        10,
+        12
+      ],
+      "gewicht": 1,
+      "bedingung": {
+        "nichtLaufend": "rasen"
+      },
+      "antworten": [
+        {
+          "text": "Ja, mach ich!",
+          "art": "arbeiten",
+          "hinweis": "+20 € im Monat für 6 Monate. Weniger Zeit zum Spielen.",
+          "eff": {
+            "laufend": {
+              "id": "rasen",
+              "name": "Rasenmähen",
+              "betrag": 20,
+              "monate": 6,
+              "laune": -1,
+              "job": true
+            }
+          }
+        },
+        {
+          "text": "Nein danke",
+          "art": "ausgeben",
+          "hinweis": "Mehr Freizeit, kein Extrageld.",
+          "eff": {}
+        }
+      ],
+      "aus": true
+    },
+    {
+      "id": "S12",
+      "typ": "Bonus",
+      "emoji": "📜",
+      "titel": "Zeugnistag",
+      "text": "Zeugnis! Opa gibt dir 1 € für jede Eins. Du hast {einsen} Einsen: {einsen} €!",
+      "alter": [
+        8,
+        17
+      ],
+      "kalender": [
+        1,
+        6
+      ],
+      "gewicht": 5,
+      "pause": 4,
+      "antworten": [
+        {
+          "text": "Sparen 🐷",
+          "art": "sparen",
+          "hinweis": "Ab ins Sparschwein.",
+          "eff": {
+            "rein": "$einsen",
+            "label": "Zeugnisgeld von Opa",
+            "sparen": "$einsen",
+            "laune": -2
+          }
+        },
+        {
+          "text": "Ausgeben 🍦",
+          "art": "ausgeben",
+          "hinweis": "Ein Eis zur Belohnung (Laune +3).",
+          "eff": {
+            "rein": "$einsen",
+            "label": "Zeugnisgeld von Opa",
+            "geld": "-$einsen",
+            "laune": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "S13",
+      "typ": "Pech",
+      "emoji": "📱",
+      "titel": "Knack!",
+      "text": "Das Familien-Tablet rutscht dir aus der Hand. Knack. 😬 Mama und Papa zahlen, aber du sollst dich beteiligen.",
+      "alter": [
+        9,
+        12
+      ],
+      "einmal": true,
+      "gewicht": 1,
+      "antworten": [
+        {
+          "text": "Ich zahle 20 € dazu",
+          "art": "vernunft",
+          "hinweis": "Gut, wenn du etwas gespart hast. Eine Hülle hätte 10 € gekostet …",
+          "eff": {
+            "geld": -20,
+            "laune": -2
+          }
+        },
+        {
+          "text": "Im Haushalt helfen 🧹",
+          "art": "sparen",
+          "hinweis": "Kein Geld weg, aber 3 Monate Spülmaschine ausräumen (Laune −).",
+          "eff": {
+            "laufend": {
+              "id": "haushalt",
+              "name": "Im Haushalt mithelfen",
+              "betrag": 0,
+              "monate": 3,
+              "laune": -2
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S14",
+      "typ": "Kette",
+      "emoji": "🏦",
+      "titel": "Ein eigenes Kinderkonto",
+      "text": "Mama schlägt vor, ein Kinderkonto bei der Bank zu eröffnen.",
+      "alter": [
+        8,
+        12
+      ],
+      "einmal": true,
+      "gewicht": 3,
+      "bedingung": {
+        "nichtFlag": "kinderkonto"
+      },
+      "antworten": [
+        {
+          "text": "Ja, gern!",
+          "art": "sparen",
+          "hinweis": "Dein Erspartes bekommt jedes Jahr 2 % Zinsen dazu.",
+          "eff": {
+            "kinderkonto": true,
+            "text": "Ab jetzt bekommt dein Erspartes Zinsen!"
+          }
+        },
+        {
+          "text": "Die Spardose reicht",
+          "art": "ausgeben",
+          "hinweis": "In der Spardose wächst nichts dazu.",
+          "eff": {}
+        }
+      ],
+      "aus": true
+    },
+    {
+      "id": "S15",
+      "typ": "Falle",
+      "emoji": "👟",
+      "titel": "Die Sneaker",
+      "text": "Ein YouTuber trägt die neuen Sneaker. Alle in der Klasse wollen sie. Preis: 60 €.",
+      "alter": [
+        11,
+        13
+      ],
+      "einmal": true,
+      "gewicht": 1,
+      "antworten": [
+        {
+          "text": "Kaufen!",
+          "art": "ausgeben",
+          "hinweis": "Laune +15, aber nach 2 Monaten sind es einfach Schuhe.",
+          "eff": {
+            "geld": -60,
+            "laune": 15,
+            "spaeter": {
+              "in": 2,
+              "text": "Die Sneaker sind jetzt einfach … Schuhe.",
+              "eff": {
+                "laune": -10
+              }
+            },
+            "ding": {
+              "id": "sneaker",
+              "emoji": "👟",
+              "name": "Marken-Sneaker"
+            },
+            "freunde": 3
+          }
+        },
+        {
+          "text": "Ähnliche für 25 €",
+          "art": "vernunft",
+          "hinweis": "Sehen fast gleich aus, kosten weniger als die Hälfte.",
+          "eff": {
+            "geld": -25,
+            "laune": 5,
+            "ding": {
+              "id": "sneaker",
+              "emoji": "👟",
+              "name": "Sneaker"
+            },
+            "freunde": 1
+          }
+        },
+        {
+          "text": "Brauche ich nicht",
+          "art": "sparen",
+          "hinweis": "Geld bleibt, vielleicht kurz ein blöder Spruch.",
+          "eff": {
+            "laune": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "S16",
+      "typ": "Kette",
+      "emoji": "⚽",
+      "titel": "Fußballverein",
+      "text": "Der Fußballverein sucht Kinder. Beitrag: 10 € im Monat.",
+      "alter": [
+        8,
+        12
+      ],
+      "einmal": true,
+      "gewicht": 1,
+      "antworten": [
+        {
+          "text": "Mitmachen",
+          "art": "vernunft",
+          "hinweis": "Jeden Monat −10 €, dafür Freunde und Bewegung (Laune +, Gesundheit +).",
+          "eff": {
+            "laufend": {
+              "id": "verein",
+              "name": "Fußballverein",
+              "betrag": -10,
+              "laune": 1,
+              "gesundheit": 1
+            }
+          }
+        },
+        {
+          "text": "Lieber nicht",
+          "art": "sparen",
+          "hinweis": "Spart 10 € im Monat, aber du bewegst dich weniger (Gesundheit langsam −).",
+          "eff": {
+            "laufend": {
+              "id": "couch",
+              "name": "Wenig Bewegung",
+              "betrag": 0,
+              "monate": 6,
+              "gesundheit": -1
+            }
+          }
+        }
+      ],
+      "aus": true
+    },
+    {
+      "id": "S17",
+      "typ": "Kette",
+      "emoji": "🐹",
+      "titel": "Ein Hamster?",
+      "text": "Ein Hamster! 🐹 Mama und Papa zahlen Tier und Käfig. Futter und Streu (5 € im Monat) zahlst du.",
+      "alter": [
+        10,
+        12
+      ],
+      "pause": 8,
+      "gewicht": 1,
+      "bedingung": {
+        "nichtLaufend": "hamster"
+      },
+      "antworten": [
+        {
+          "text": "Ja! 🐹",
+          "art": "ausgeben",
+          "hinweis": "Laune +15. Aber ein Tier kostet jeden Monat, nicht nur am Anfang.",
+          "eff": {
+            "laune": 15,
+            "laufend": {
+              "id": "hamster",
+              "name": "Hamsterfutter",
+              "betrag": -5,
+              "tier": true,
+              "laune": 0.5
+            },
+            "folge": {
+              "karte": "S17t",
+              "in": 9
+            },
+            "ding": {
+              "id": "hamster",
+              "emoji": "🐹",
+              "name": "Hamster Krümel"
+            },
+            "freunde": 4
+          }
+        },
+        {
+          "text": "Noch warten",
+          "art": "sparen",
+          "hinweis": "Vielleicht später.",
+          "eff": {}
+        }
+      ]
+    },
+    {
+      "id": "S17t",
+      "typ": "Kette",
+      "emoji": "🩺",
+      "titel": "Krümel ist krank",
+      "nurFolge": true,
+      "text": "Krümel frisst nicht mehr. 😢 Ab zum Tierarzt: 30 €.",
+      "antworten": [
+        {
+          "text": "Ich zahle 15 € dazu",
+          "art": "vernunft",
+          "hinweis": "Krümel ist dein Tier, also übernimmst du die Hälfte.",
+          "eff": {
+            "geld": -15,
+            "laune": 3,
+            "text": "Krümel ist wieder fit!"
+          }
+        },
+        {
+          "text": "Im Haushalt helfen 🧹",
+          "art": "sparen",
+          "hinweis": "Die Eltern zahlen, du hilfst 2 Monate extra mit (Laune −).",
+          "eff": {
+            "laufend": {
+              "id": "haushalt",
+              "name": "Im Haushalt mithelfen",
+              "betrag": 0,
+              "monate": 2,
+              "laune": -2
+            },
+            "text": "Krümel ist wieder fit!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "S18",
+      "typ": "Falle",
+      "emoji": "🕹️",
+      "titel": "7 Tage gratis!",
+      "text": "„7 Tage gratis spielen!“ Danach 9,99 € im Monat, über Mamas Handyrechnung. Und Mama holt sich das von dir.",
+      "alter": [
+        11,
+        14
+      ],
+      "gewicht": 1,
+      "bedingung": {
+        "nichtLaufend": "spieleabo"
+      },
+      "antworten": [
+        {
+          "text": "Testen und rechtzeitig kündigen",
+          "art": "vernunft",
+          "hinweis": "Klappt, wenn du dir eine Erinnerung stellst!",
+          "eff": {
+            "laune": 4,
+            "flag": {
+              "zockt": true
+            }
+          }
+        },
+        {
+          "text": "Testen (Kündigen mach ich später)",
+          "art": "ausgeben",
+          "hinweis": "Achtung: Ab nächstem Monat kostet es 9,99 €, bis du es merkst.",
+          "eff": {
+            "laune": 4,
+            "laufend": {
+              "id": "spieleabo",
+              "name": "Spiele-Abo (vergessen)",
+              "betrag": -10
+            },
+            "folge": {
+              "karte": "S18m",
+              "in": 4
+            },
+            "flag": {
+              "zockt": true
+            }
+          }
+        },
+        {
+          "text": "Nicht testen",
+          "art": "sparen",
+          "hinweis": "Kein Risiko.",
+          "eff": {}
+        }
+      ]
+    },
+    {
+      "id": "S18m",
+      "typ": "Falle",
+      "emoji": "😱",
+      "titel": "Moment mal …",
+      "nurFolge": true,
+      "text": "Auf dem Kontoauszug: Jeden Monat gehen 9,99 € für ein Spiele-Abo weg, das du kaum nutzt!",
+      "antworten": [
+        {
+          "text": "Sofort kündigen",
+          "art": "sparen",
+          "hinweis": "Ab jetzt bleibt das Geld bei dir. Lektion gelernt!",
+          "eff": {
+            "weg": "spieleabo",
+            "flag": {
+              "aboGelernt": true
+            },
+            "text": "Abo gekündigt. Merke: Gratis-Tests laufen oft in Abos weiter."
+          }
+        },
+        {
+          "text": "Behalten",
+          "art": "ausgeben",
+          "hinweis": "Kostet weiter 120 € im Jahr.",
+          "eff": {
+            "laune": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "S19",
+      "typ": "Ehrlichkeit",
+      "emoji": "💶",
+      "titel": "Ein Fund",
+      "text": "Du findest 10 € auf dem Schulhof.",
+      "alter": [
+        8,
+        12
+      ],
+      "einmal": true,
+      "gewicht": 1,
+      "antworten": [
+        {
+          "text": "Behalten",
+          "art": "ausgeben",
+          "hinweis": "+10 €. Aber jemand sucht es vielleicht.",
+          "eff": {
+            "rein": 10,
+            "label": "Gefunden"
+          }
+        },
+        {
+          "text": "Ins Fundbüro bringen",
+          "art": "vernunft",
+          "hinweis": "Gutes Gefühl (Laune +5). 50 % Chance auf Finderlohn.",
+          "eff": {
+            "laune": 5,
+            "zufall": [
+              {
+                "p": 0.5,
+                "text": "Die Besitzerin bedankt sich: 5 € Finderlohn!",
+                "eff": {
+                  "rein": 5,
+                  "label": "Finderlohn"
+                }
+              },
+              {
+                "p": 0.5,
+                "eff": {}
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "S20",
+      "typ": "Gesundheit",
+      "emoji": "😴",
+      "titel": "Zu lange gezockt",
+      "text": "Noch eine Runde … noch eine … Es ist Mitternacht. Morgen ist Schule. Du siehst aus wie ein Zombie. 🧟",
+      "alter": [
+        8,
+        17
+      ],
+      "gewicht": 1,
+      "antworten": [
+        {
+          "text": "Heute Nacht wieder zocken",
+          "art": "arbeiten",
+          "hinweis": "Gesundheit −10. Müde lernt man schlecht, und das passiert dann öfter.",
+          "eff": {
+            "gesundheit": -10,
+            "schule": -2,
+            "freunde": -3
+          }
+        },
+        {
+          "text": "Handy abends weglegen",
+          "art": "vernunft",
+          "hinweis": "Ausgeschlafen ist alles leichter (Gesundheit +5). Das Zocken ist dann erst mal kein Problem mehr.",
+          "eff": {
+            "gesundheit": 5,
+            "flag": {
+              "zockt": false
+            }
+          }
+        }
+      ],
+      "bedingung": {
+        "flag": "zockt"
+      },
+      "pause": 12
+    },
+    {
+      "id": "T01",
+      "typ": "Kette",
+      "emoji": "💳",
+      "titel": "Dein erstes Girokonto",
+      "text": "Dein erstes eigenes Konto mit Karte! Zinsen gibt es keine, aber du bezahlst jetzt selbst. Fühlt sich erwachsen an.",
+      "alter": [
+        14,
+        15
+      ],
+      "einmal": true,
+      "gewicht": 8,
+      "antworten": [
+        {
+          "text": "Jugendkonto ohne Gebühren",
+          "art": "sparen",
+          "hinweis": "Kostet nichts. Funktioniert genauso.",
+          "eff": {
+            "flag": {
+              "girokonto": true
+            }
+          }
+        },
+        {
+          "text": "Konto mit cooler Karte (5 €/Monat)",
+          "art": "ausgeben",
+          "hinweis": "60 € im Jahr nur für das Design.",
+          "eff": {
+            "flag": {
+              "girokonto": true
+            },
+            "laune": 5,
+            "laufend": {
+              "id": "designkarte",
+              "name": "Kontogebühr Designkarte",
+              "betrag": -5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "typ": "Kette",
+      "emoji": "📲",
+      "titel": "Dein erstes Handy",
+      "text": "Dein erstes Handy! 📱 Mama und Papa zahlen. Willst du ein besseres, zahlst du den Aufpreis.",
+      "alter": [
+        10,
+        11
+      ],
+      "gewicht": 6,
+      "antworten": [
+        {
+          "text": "Das normale Handy nehmen",
+          "art": "sparen",
+          "hinweis": "Kostet dich nichts und kann alles Wichtige.",
+          "eff": {
+            "laune": 8,
+            "flag": {
+              "handy": true
+            },
+            "ding": {
+              "id": "handy",
+              "emoji": "📱",
+              "name": "Handy"
+            }
+          }
+        },
+        {
+          "text": "Gebrauchtes Top-Modell (30 € Aufpreis)",
+          "art": "vernunft",
+          "hinweis": "Fast so gut wie neu, aber viel günstiger.",
+          "eff": {
+            "geld": -30,
+            "laune": 12,
+            "flag": {
+              "handy": true
+            },
+            "ding": {
+              "id": "handy",
+              "emoji": "📱",
+              "name": "Top-Handy (gebraucht)"
+            }
+          }
+        },
+        {
+          "text": "Neues Top-Modell (80 € Aufpreis)",
+          "art": "ausgeben",
+          "hinweis": "Sieht toll aus, nach ein paar Monaten ist es einfach ein Handy.",
+          "eff": {
+            "geld": -80,
+            "laune": 16,
+            "flag": {
+              "handy": true
+            },
+            "spaeter": {
+              "in": 3,
+              "text": "Das neue Handy ist jetzt ganz normal.",
+              "eff": {
+                "laune": -8
+              }
+            },
+            "ding": {
+              "id": "handy",
+              "emoji": "📱",
+              "name": "Neues Top-Handy"
+            }
+          }
+        }
+      ],
+      "einmal": true
+    },
+    {
+      "id": "T02e",
+      "typ": "Kette",
+      "emoji": "📲",
+      "titel": "Vertrag zu Ende",
+      "nurFolge": true,
+      "text": "Dein Handyvertrag läuft aus. Du hast 840 € bezahlt. Und jetzt?",
+      "antworten": [
+        {
+          "text": "Prepaid für 10 €/Monat",
+          "art": "sparen",
+          "hinweis": "Das Handy hast du ja schon.",
+          "eff": {
+            "laufend": {
+              "id": "handy",
+              "name": "Prepaid-Karte",
+              "betrag": -10
+            }
+          }
+        },
+        {
+          "text": "Neuer Vertrag, neues Handy",
+          "art": "ausgeben",
+          "hinweis": "Wieder 35 € im Monat, 24 Monate lang.",
+          "eff": {
+            "laune": 8,
+            "laufend": {
+              "id": "handy",
+              "name": "Handyvertrag",
+              "betrag": -35,
+              "monate": 24
+            }
+          }
+        }
+      ],
+      "aus": true
+    },
+    {
+      "id": "T03",
+      "typ": "Side-Hustle",
+      "emoji": "📰",
+      "titel": "Der erste Minijob",
+      "text": "Mit 14 darfst du leichte Jobs machen: Prospekte austragen, 2 Stunden am Tag, etwa 80 € im Monat.",
+      "alter": [
+        14,
+        17
+      ],
+      "gewicht": 2,
+      "bedingung": {
+        "nichtLaufend": "prospekte"
+      },
+      "antworten": [
+        {
+          "text": "Ja, jeden Monat",
+          "art": "arbeiten",
+          "hinweis": "+80 € jeden Monat. Weniger Freizeit (Laune −).",
+          "eff": {
+            "laufend": {
+              "id": "prospekte",
+              "name": "Prospekte austragen",
+              "betrag": 80,
+              "laune": -1,
+              "schule": -0.5,
+              "job": true
+            },
+            "freunde": -2
+          }
+        },
+        {
+          "text": "Erst mal ein halbes Jahr",
+          "art": "vernunft",
+          "hinweis": "6 Monate je 80 €, dann schaust du weiter.",
+          "eff": {
+            "laufend": {
+              "id": "prospekte",
+              "name": "Prospekte austragen",
+              "betrag": 80,
+              "monate": 6,
+              "laune": -1,
+              "job": true
+            },
+            "freunde": -2
+          }
+        },
+        {
+          "text": "Nein, Schule geht vor",
+          "art": "sparen",
+          "hinweis": "Bessere Noten (Schule +).",
+          "eff": {
+            "schule": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "typ": "Bonus",
+      "emoji": "🕊️",
+      "titel": "Das große Familienfest",
+      "text": "Großes Familienfest! Alle Verwandten kommen, und zusammen bekommst du 800 € geschenkt.",
+      "alter": [
+        13,
+        13
+      ],
+      "einmal": true,
+      "gewicht": 6,
+      "antworten": [
+        {
+          "text": "Spielkonsole 🎮",
+          "art": "ausgeben",
+          "hinweis": "Laune +20, nach 3 Monaten ganz normal.",
+          "eff": {
+            "rein": 800,
+            "label": "Geschenke",
+            "geld": -800,
+            "laune": 20,
+            "spaeter": {
+              "in": 3,
+              "text": "Die Konsole ist jetzt Alltag.",
+              "eff": {
+                "laune": -15
+              }
+            },
+            "flag": {
+              "zockt": true
+            },
+            "ding": {
+              "id": "konsole",
+              "emoji": "🎮",
+              "name": "Spielkonsole"
+            },
+            "freunde": 6
+          }
+        },
+        {
+          "text": "Alles sparen 🐷",
+          "art": "sparen",
+          "hinweis": "Die beste Sparchance bis 18! Damit bist du für große Wünsche gerüstet.",
+          "eff": {
+            "rein": 800,
+            "label": "Geschenke",
+            "sparen": 800,
+            "laune": -5
+          }
+        },
+        {
+          "text": "Halb und halb ⚖️",
+          "art": "vernunft",
+          "hinweis": "400 € Spaß, 400 € für später.",
+          "eff": {
+            "rein": 800,
+            "label": "Geschenke",
+            "geld": -400,
+            "sparen": 400,
+            "laune": 10,
+            "spaeter": {
+              "in": 3,
+              "text": "Das Neue ist jetzt Alltag.",
+              "eff": {
+                "laune": -7
+              }
+            },
+            "freunde": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "typ": "Wissen",
+      "emoji": "🧮",
+      "titel": "Onkel Ralfs Zaubertrick",
+      "text": "Dein Onkel zeigt dir den Zinseszins: 25 € im Monat ab 15 werden bis 65 zu über 100.000 €!",
+      "alter": [
+        15,
+        16
+      ],
+      "einmal": true,
+      "gewicht": 6,
+      "antworten": [
+        {
+          "text": "Sparplan 25 €/Monat starten 📈",
+          "art": "sparen",
+          "hinweis": "Klingt wenig, aber die Zeit macht die Arbeit.",
+          "eff": {
+            "sparplan": 25,
+            "text": "Sparplan läuft: 25 € jeden Monat in den ETF."
+          }
+        },
+        {
+          "text": "Später mal",
+          "art": "ausgeben",
+          "hinweis": "Jedes Jahr Warten kostet dich später Tausende.",
+          "eff": {}
+        }
+      ],
+      "aus": true
+    },
+    {
+      "id": "T06",
+      "typ": "Abzocke",
+      "emoji": "📧",
+      "titel": "Das Wundergeld",
+      "text": "„Zahl 50 € ein, wirb 3 Freunde, und du bekommst 200 €!“",
+      "alter": [
+        14,
+        17
+      ],
+      "gewicht": 1,
+      "antworten": [
+        {
+          "text": "Mitmachen",
+          "art": "zocken",
+          "hinweis": "Das ist ein Schneeballsystem. Am Ende verlieren fast alle.",
+          "eff": {
+            "geld": -50,
+            "zufall": [
+              {
+                "p": 0.1,
+                "text": "Du bekommst tatsächlich Geld. Aber nur, weil deine Freunde jetzt ihr Geld verlieren.",
+                "eff": {
+                  "rein": 100,
+                  "label": "Schneeball",
+                  "laune": -5
+                }
+              },
+              {
+                "p": 0.9,
+                "text": "Die Seite ist weg. Deine 50 € auch.",
+                "eff": {
+                  "laune": -8
+                }
+              }
+            ]
+          }
+        },
+        {
+          "text": "Melden und Freunde warnen",
+          "art": "vernunft",
+          "hinweis": "Gut erkannt (Laune +5).",
+          "eff": {
+            "laune": 5,
+            "flag": {
+              "abzockeErkannt": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "typ": "Falle",
+      "emoji": "🧥",
+      "titel": "Die Markenjacke",
+      "text": "Alle tragen die Markenjacke für 120 €. Die ohne Logo kostet 30 €.",
+      "alter": [
+        14,
+        17
+      ],
+      "einmal": true,
+      "gewicht": 1,
+      "antworten": [
+        {
+          "text": "Markenjacke",
+          "art": "ausgeben",
+          "hinweis": "Laune +15, nach 2 Monaten ist das Gefühl verpufft.",
+          "eff": {
+            "geld": -120,
+            "laune": 15,
+            "spaeter": {
+              "in": 2,
+              "text": "Die Jacke ist jetzt einfach eine Jacke.",
+              "eff": {
+                "laune": -12
+              }
+            },
+            "ding": {
+              "id": "jacke",
+              "emoji": "🧥",
+              "name": "Markenjacke"
+            },
+            "freunde": 3
+          }
+        },
+        {
+          "text": "No-Name",
+          "art": "sparen",
+          "hinweis": "Wärmt genauso.",
+          "eff": {
+            "geld": -30
+          }
+        },
+        {
+          "text": "Gebraucht für 50 €",
+          "art": "vernunft",
+          "hinweis": "Mit Logo, aber zum halben Preis.",
+          "eff": {
+            "geld": -50,
+            "laune": 5,
+            "freunde": 1
+          }
+        },
+        {
+          "text": "Alte Jacke weitertragen",
+          "art": "sparen",
+          "hinweis": "Kostet nichts. Ein bisschen Neid auf die anderen (Laune −3).",
+          "eff": {
+            "laune": -3
+          }
+        }
+      ]
+    },
+    {
+      "id": "T08",
+      "typ": "Alltag",
+      "emoji": "🎉",
+      "titel": "Party-Wochenende",
+      "text": "Party-Wochenende mit Freunden: etwa 40 €.",
+      "alter": [
+        14,
+        17
+      ],
+      "gewicht": 2,
+      "pause": 9,
+      "antworten": [
+        {
+          "text": "Hingehen 🎉",
+          "art": "ausgeben",
+          "hinweis": "Laune +15, 40 € weg.",
+          "eff": {
+            "geld": -40,
+            "laune": 15,
+            "freunde": 8
+          }
+        },
+        {
+          "text": "Zuhause bleiben",
+          "art": "sparen",
+          "hinweis": "Spart Geld, aber Freunde fragen seltener (Laune −10).",
+          "eff": {
+            "laune": -10,
+            "freunde": -8
+          }
+        },
+        {
+          "text": "Hingehen, nur 15 € mitnehmen",
+          "art": "vernunft",
+          "hinweis": "Fast genauso viel Spaß für weniger Geld.",
+          "eff": {
+            "geld": -15,
+            "laune": 10,
+            "freunde": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "T09",
+      "typ": "Falle",
+      "emoji": "⚽",
+      "titel": "Spielerpacks",
+      "text": "Im Fußballspiel gibt es Spielerpacks für 20 €. Vielleicht ist ein Superstar drin!",
+      "alter": [
+        12,
+        17
+      ],
+      "gewicht": 1,
+      "pause": 12,
+      "antworten": [
+        {
+          "text": "Kaufen",
+          "art": "zocken",
+          "hinweis": "So fangen viele an, immer mehr auszugeben.",
+          "eff": {
+            "geld": -20,
+            "laune": 3,
+            "folge": {
+              "karte": "T09b",
+              "in": 1
+            },
+            "flag": {
+              "zockt": true
+            },
+            "freunde": 2
+          }
+        },
+        {
+          "text": "Nein",
+          "art": "sparen",
+          "hinweis": "Die 20 € bleiben bei dir.",
+          "eff": {}
+        }
+      ]
+    },
+    {
+      "id": "T09b",
+      "typ": "Falle",
+      "emoji": "⚽",
+      "titel": "Noch eins?",
+      "nurFolge": true,
+      "text": "Kein Superstar dabei. Das nächste Pack ist bestimmt besser … Noch eins für 20 €?",
+      "antworten": [
+        {
+          "text": "Noch eins!",
+          "art": "zocken",
+          "hinweis": "Genau so funktioniert die Falle.",
+          "eff": {
+            "geld": -20,
+            "laune": 1,
+            "zufall": [
+              {
+                "p": 0.6,
+                "eff": {
+                  "folge": {
+                    "karte": "T09b",
+                    "in": 1
+                  }
+                }
+              },
+              {
+                "p": 0.4,
+                "text": "Wieder nichts. Insgesamt schon einiges ausgegeben …",
+                "eff": {
+                  "laune": -3
+                }
+              }
+            ]
+          }
+        },
+        {
+          "text": "Stopp. Schluss damit.",
+          "art": "sparen",
+          "hinweis": "Stark! Aufhören ist das Schwerste.",
+          "eff": {
+            "laune": 2,
+            "flag": {
+              "stoppGelernt": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "typ": "Kette",
+      "emoji": "🛵",
+      "titel": "Rollerführerschein",
+      "text": "Ab 15 kannst du den Rollerführerschein machen: 800 €, dazu 8 € im Monat Versicherung.",
+      "alter": [
+        15,
+        17
+      ],
+      "einmal": true,
+      "gewicht": 1,
+      "antworten": [
+        {
+          "text": "Machen",
+          "art": "ausgeben",
+          "hinweis": "Mehr Freiheit (Laune +10), aber teuer.",
+          "eff": {
+            "geld": -800,
+            "laune": 10,
+            "laufend": {
+              "id": "roller",
+              "name": "Rollerversicherung",
+              "betrag": -8,
+              "laune": 0.5
+            },
+            "ding": {
+              "id": "roller",
+              "emoji": "🛵",
+              "name": "Roller"
+            }
+          }
+        },
+        {
+          "text": "Fahrrad reicht 🚲",
+          "art": "sparen",
+          "hinweis": "Kostet nichts und hält fit (Gesundheit +).",
+          "eff": {
+            "gesundheit": 5,
+            "laufend": {
+              "id": "fahrrad",
+              "name": "Fahrrad",
+              "betrag": 0,
+              "monate": 12,
+              "gesundheit": 0.5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T11",
+      "typ": "Side-Hustle",
+      "emoji": "🛒",
+      "titel": "Ferienjob im Supermarkt",
+      "text": "Sommerferien! Ferienjob im Supermarkt: 3 Wochen, 600 €.",
+      "alter": [
+        15,
+        17
+      ],
+      "kalender": [
+        6,
+        7
+      ],
+      "gewicht": 4,
+      "pause": 10,
+      "antworten": [
+        {
+          "text": "Ja, ich jobbe!",
+          "art": "arbeiten",
+          "hinweis": "+600 €. Steuern zahlst du dafür noch nicht, du verdienst zu wenig.",
+          "eff": {
+            "rein": 600,
+            "label": "Ferienjob",
+            "laune": -3,
+            "folge": {
+              "karte": "W01",
+              "in": 1
+            }
+          }
+        },
+        {
+          "text": "Lieber Urlaub 🏖️",
+          "art": "ausgeben",
+          "hinweis": "Erholung (Laune +10, Gesundheit +5).",
+          "eff": {
+            "laune": 10,
+            "gesundheit": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "W01",
+      "typ": "Wissen",
+      "emoji": "🏛️",
+      "titel": "Wer kassiert Steuern?",
+      "nurFolge": true,
+      "einmal": true,
+      "text": "Dein Lohnzettel sagt: Steuer 0 €. Warum? Steuern gibt es erst ab ca. 12.000 € im Jahr. Wer selbstständig ist, legt 30 % zur Seite!",
+      "antworten": [
+        {
+          "text": "Merk ich mir: 30 % zurücklegen! 📝",
+          "art": "sparen",
+          "hinweis": "Genau. Wer den Steuer-Topf füllt, bleibt entspannt, wenn das Finanzamt schreibt.",
+          "eff": {
+            "flag": {
+              "steuerWissen": true
+            },
+            "laune": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "T12",
+      "typ": "Falle",
+      "emoji": "📺",
+      "titel": "Abo-Sammlung",
+      "text": "Du hast inzwischen drei Streaming-Abos: zusammen 30 € im Monat.",
+      "alter": [
+        14,
+        17
+      ],
+      "einmal": true,
+      "gewicht": 1,
+      "antworten": [
+        {
+          "text": "Alle behalten",
+          "art": "ausgeben",
+          "hinweis": "360 € im Jahr.",
+          "eff": {
+            "laufend": {
+              "id": "streaming",
+              "name": "3 Streaming-Abos",
+              "betrag": -30,
+              "laune": 0.5
+            }
+          }
+        },
+        {
+          "text": "Nur eins behalten",
+          "art": "sparen",
+          "hinweis": "10 € im Monat. Du schaust eh meistens nur eins.",
+          "eff": {
+            "laufend": {
+              "id": "streaming",
+              "name": "1 Streaming-Abo",
+              "betrag": -10
+            }
+          }
+        },
+        {
+          "text": "Mit Geschwistern teilen",
+          "art": "vernunft",
+          "hinweis": "Alle drei für 12 € (Laune +3).",
+          "eff": {
+            "laune": 3,
+            "laufend": {
+              "id": "streaming",
+              "name": "Geteilte Abos",
+              "betrag": -12
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T13",
+      "typ": "Side-Hustle",
+      "emoji": "📚",
+      "titel": "Nachhilfe geben",
+      "text": "Du bist gut in Mathe. Du könntest Nachhilfe geben: 15 € pro Stunde.",
+      "alter": [
+        14,
+        17
+      ],
+      "einmal": true,
+      "gewicht": 2,
+      "antworten": [
+        {
+          "text": "2 Stunden pro Woche",
+          "art": "vernunft",
+          "hinweis": "+120 € im Monat, gut machbar.",
+          "eff": {
+            "laufend": {
+              "id": "nachhilfe",
+              "name": "Nachhilfe (2 h/Woche)",
+              "betrag": 120,
+              "laune": -0.5,
+              "job": true
+            }
+          }
+        },
+        {
+          "text": "6 Stunden pro Woche",
+          "art": "arbeiten",
+          "hinweis": "+360 € im Monat, aber Gesundheit − und Schule −.",
+          "eff": {
+            "laufend": {
+              "id": "nachhilfe",
+              "name": "Nachhilfe (6 h/Woche)",
+              "betrag": 360,
+              "laune": -1,
+              "gesundheit": -1.5,
+              "schule": -1.5,
+              "job": true
+            },
+            "folge": {
+              "karte": "T13b",
+              "in": 4
+            }
+          }
+        },
+        {
+          "text": "Keine Zeit",
+          "art": "ausgeben",
+          "hinweis": "Mehr Freizeit.",
+          "eff": {}
+        }
+      ]
+    },
+    {
+      "id": "T13b",
+      "typ": "Side-Hustle",
+      "emoji": "📚",
+      "titel": "Du bist gefragt!",
+      "nurFolge": true,
+      "text": "Es hat sich rumgesprochen: Noch mehr Schüler wollen Nachhilfe bei dir!",
+      "antworten": [
+        {
+          "text": "Alle nehmen (8 h/Woche)",
+          "art": "arbeiten",
+          "hinweis": "+480 € im Monat. Kaum noch Freizeit (Gesundheit −−).",
+          "eff": {
+            "laufend": {
+              "id": "nachhilfe",
+              "name": "Nachhilfe (8 h/Woche)",
+              "betrag": 480,
+              "laune": -1.5,
+              "gesundheit": -2.5,
+              "schule": -2,
+              "job": true
+            }
+          }
+        },
+        {
+          "text": "Freundlich absagen",
+          "art": "vernunft",
+          "hinweis": "Es bleibt bei 6 Stunden.",
+          "eff": {
+            "laune": 1
+          }
+        },
+        {
+          "text": "Auf 2 Stunden runter",
+          "art": "sparen",
+          "hinweis": "+120 € im Monat, mehr Luft zum Atmen.",
+          "eff": {
+            "laufend": {
+              "id": "nachhilfe",
+              "name": "Nachhilfe (2 h/Woche)",
+              "betrag": 120,
+              "laune": -0.5,
+              "job": true
+            },
+            "gesundheit": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "T14",
+      "typ": "Kette",
+      "emoji": "🤝",
+      "titel": "Geld leihen?",
+      "text": "{freund} aus deiner Klasse will sich {betrag} € von dir leihen, {grund}.",
+      "alter": [
+        13,
+        17
+      ],
+      "gewicht": 1,
+      "pause": 24,
+      "antworten": [
+        {
+          "text": "Einfach leihen",
+          "art": "vernunft",
+          "hinweis": "50 % zahlen pünktlich, 30 % spät, 20 % nie. Die Freundschaft kann leiden.",
+          "eff": {
+            "geld": "-$betrag",
+            "zufall": [
+              {
+                "p": 0.5,
+                "eff": {
+                  "spaeter": {
+                    "in": 1,
+                    "text": "{freund} zahlt die {betrag} € pünktlich zurück.",
+                    "eff": {
+                      "rein": "$betrag",
+                      "label": "Rückzahlung von {freund}"
+                    }
+                  }
+                }
+              },
+              {
+                "p": 0.3,
+                "eff": {
+                  "spaeter": {
+                    "in": 5,
+                    "text": "Endlich! {freund} hat die {betrag} € zurückgezahlt.",
+                    "eff": {
+                      "rein": "$betrag",
+                      "label": "Rückzahlung von {freund} (spät)"
+                    }
+                  }
+                }
+              },
+              {
+                "p": 0.2,
+                "eff": {
+                  "spaeter": {
+                    "in": 3,
+                    "text": "{freund} weicht dir aus. Die {betrag} € siehst du nicht wieder.",
+                    "eff": {
+                      "laune": -8
+                    }
+                  }
+                }
+              }
+            ],
+            "freunde": 3
+          }
+        },
+        {
+          "text": "Nein",
+          "art": "sparen",
+          "hinweis": "Sicher, aber {freund} ist enttäuscht.",
+          "eff": {
+            "laune": -3,
+            "freunde": -4
+          }
+        },
+        {
+          "text": "Leihen mit klarer Abmachung",
+          "art": "vernunft",
+          "hinweis": "Klare Abmachungen helfen: Meistens kommt das Geld zurück.",
+          "eff": {
+            "geld": "-$betrag",
+            "zufall": [
+              {
+                "p": 0.8,
+                "eff": {
+                  "spaeter": {
+                    "in": 2,
+                    "text": "Wie abgemacht: {freund} zahlt die {betrag} € zurück.",
+                    "eff": {
+                      "rein": "$betrag",
+                      "label": "Rückzahlung von {freund}"
+                    }
+                  }
+                }
+              },
+              {
+                "p": 0.1,
+                "eff": {
+                  "spaeter": {
+                    "in": 5,
+                    "text": "Etwas spät, aber {freund} zahlt die {betrag} € zurück.",
+                    "eff": {
+                      "rein": "$betrag",
+                      "label": "Rückzahlung von {freund} (spät)"
+                    }
+                  }
+                }
+              },
+              {
+                "p": 0.1,
+                "eff": {
+                  "spaeter": {
+                    "in": 3,
+                    "text": "Trotz Abmachung: {freund} zahlt nicht zurück.",
+                    "eff": {
+                      "laune": -8
+                    }
+                  }
+                }
+              }
+            ],
+            "freunde": 4
+          }
+        }
+      ],
+      "varianten": [
+        {
+          "freund": "Leon",
+          "er": "er",
+          "Er": "Er",
+          "betrag": 50,
+          "grund": "für neue Kopfhörer"
+        },
+        {
+          "freund": "Lara",
+          "er": "sie",
+          "Er": "Sie",
+          "betrag": 40,
+          "grund": "für ein Konzertticket"
+        },
+        {
+          "freund": "Finn",
+          "er": "er",
+          "Er": "Er",
+          "betrag": 80,
+          "grund": "weil sein Fahrrad kaputt ist"
+        },
+        {
+          "freund": "Selin",
+          "er": "sie",
+          "Er": "Sie",
+          "betrag": 30,
+          "grund": "für ein Geburtstagsgeschenk"
+        },
+        {
+          "freund": "Noah",
+          "er": "er",
+          "Er": "Er",
+          "betrag": 60,
+          "grund": "weil sein Handyguthaben leer ist"
+        }
+      ]
+    },
+    {
+      "id": "T15",
+      "typ": "Abzocke",
+      "emoji": "📩",
+      "titel": "Eine komische SMS",
+      "text": "SMS: „Dein Paket wartet. Zahle 1,99 € Gebühr: www.paket-xyz.info“",
+      "alter": [
+        15,
+        17
+      ],
+      "einmal": true,
+      "gewicht": 1,
+      "antworten": [
+        {
+          "text": "Link öffnen und Kartendaten eingeben",
+          "art": "zocken",
+          "hinweis": "Vorsicht, das riecht nach Betrug!",
+          "eff": {
+            "geld": -200,
+            "laune": -10,
+            "text": "Betrüger! 200 € wurden abgebucht.",
+            "spaeter": {
+              "in": 1,
+              "text": "Die Bank erstattet dir die Hälfte.",
+              "eff": {
+                "rein": 100,
+                "label": "Erstattung Bank"
+              }
+            }
+          }
+        },
+        {
+          "text": "Löschen",
+          "art": "vernunft",
+          "hinweis": "Gut erkannt! Pakete kosten keine SMS-Gebühr.",
+          "eff": {
+            "laune": 2,
+            "flag": {
+              "abzockeErkannt": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T16",
+      "typ": "Pech",
+      "emoji": "🚽",
+      "titel": "Platsch!",
+      "text": "Dein Handy ist ins Klo gefallen. Reparatur: 150 €. Mama und Papa sagen: „Das zahlst du.“",
+      "alter": [
+        14,
+        17
+      ],
+      "einmal": true,
+      "gewicht": 1,
+      "antworten": [
+        {
+          "text": "Selbst bezahlen",
+          "art": "sparen",
+          "hinweis": "Gut, wenn man Rücklagen hat.",
+          "eff": {
+            "geld": -150
+          }
+        },
+        {
+          "text": "Im Haushalt helfen 🧹",
+          "art": "ausgeben",
+          "hinweis": "Die Eltern zahlen, du hilfst 4 Monate extra mit (Laune −).",
+          "eff": {
+            "laufend": {
+              "id": "haushalt",
+              "name": "Im Haushalt mithelfen",
+              "betrag": 0,
+              "monate": 4,
+              "laune": -2
+            }
+          }
+        },
+        {
+          "text": "Altes Handy weiternutzen",
+          "art": "vernunft",
+          "hinweis": "Kostet nichts, nervt aber (Laune −10).",
+          "eff": {
+            "laune": -10
+          }
+        }
+      ]
+    },
+    {
+      "id": "T17",
+      "typ": "Kette",
+      "emoji": "📉",
+      "titel": "Die Noten rutschen ab",
+      "text": "Deine Noten rutschen ab, weil du so viel jobbst.",
+      "alter": [
+        14,
+        17
+      ],
+      "gewicht": 6,
+      "pause": 12,
+      "bedingung": {
+        "jobMin": 200
+      },
+      "antworten": [
+        {
+          "text": "Weniger arbeiten",
+          "art": "vernunft",
+          "hinweis": "Weniger Geld, aber bessere Noten.",
+          "eff": {
+            "jobsHalbieren": true,
+            "schule": 10
+          }
+        },
+        {
+          "text": "So weitermachen",
+          "art": "arbeiten",
+          "hinweis": "Risiko: Ein schlechteres Zeugnis kann später einen guten Ausbildungsplatz kosten.",
+          "eff": {
+            "schule": -10,
+            "flag": {
+              "ausbildungRisiko": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T18",
+      "typ": "Bonus",
+      "emoji": "🎄",
+      "titel": "Frohe Weihnachten!",
+      "text": "Die Familie schenkt dir zusammen 150 €.",
+      "alter": [
+        13,
+        17
+      ],
+      "kalender": [
+        11
+      ],
+      "gewicht": 6,
+      "pause": 11,
+      "antworten": [
+        {
+          "text": "Sparen 🐷",
+          "art": "sparen",
+          "hinweis": "Bonusgeld ist die beste Gelegenheit zum Sparen.",
+          "eff": {
+            "rein": 150,
+            "label": "Weihnachtsgeld",
+            "sparen": 150,
+            "laune": -3
+          }
+        },
+        {
+          "text": "Ausgeben 🎁",
+          "art": "ausgeben",
+          "hinweis": "Laune +10.",
+          "eff": {
+            "rein": 150,
+            "label": "Weihnachtsgeld",
+            "geld": -150,
+            "laune": 10,
+            "freunde": 3
+          }
+        },
+        {
+          "text": "Halb und halb ⚖️",
+          "art": "vernunft",
+          "hinweis": "75 € Spaß, 75 € gespart.",
+          "eff": {
+            "rein": 150,
+            "label": "Weihnachtsgeld",
+            "geld": -75,
+            "sparen": 75,
+            "laune": 5,
+            "freunde": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "T19",
+      "typ": "Falle",
+      "emoji": "🏋️",
+      "titel": "Fitnessstudio",
+      "text": "Ein Fitnessstudio wirbt: 25 € im Monat, 12 Monate Vertrag. Mama oder Papa müssen mit unterschreiben.",
+      "alter": [
+        16,
+        17
+      ],
+      "einmal": true,
+      "gewicht": 1,
+      "antworten": [
+        {
+          "text": "Abschließen",
+          "art": "ausgeben",
+          "hinweis": "Gesundheit + nur, wenn du hingehst. Viele gehen nach 2 Monaten nicht mehr und zahlen weiter.",
+          "eff": {
+            "laufend": {
+              "id": "fitness",
+              "name": "Fitnessstudio",
+              "betrag": -25,
+              "monate": 12
+            },
+            "zufall": [
+              {
+                "p": 0.6,
+                "text": "Nach 2 Monaten gehst du nicht mehr hin. Zahlen musst du trotzdem.",
+                "eff": {
+                  "gesundheit": 3
+                }
+              },
+              {
+                "p": 0.4,
+                "text": "Du ziehst es durch! Respekt.",
+                "eff": {
+                  "laufend": {
+                    "id": "training",
+                    "name": "Training",
+                    "betrag": 0,
+                    "monate": 12,
+                    "gesundheit": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "text": "Laufen im Park 🏃",
+          "art": "sparen",
+          "hinweis": "Kostenlos und gesund.",
+          "eff": {
+            "laufend": {
+              "id": "joggen",
+              "name": "Joggen",
+              "betrag": 0,
+              "monate": 12,
+              "gesundheit": 0.8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T20",
+      "typ": "Gesundheit",
+      "emoji": "🥱",
+      "titel": "Völlig erschöpft",
+      "text": "Prüfungsphase, Job und Party: Du bist völlig erschöpft.",
+      "alter": [
+        14,
+        17
+      ],
+      "gewicht": 4,
+      "pause": 8,
+      "bedingung": {
+        "gesundheitUnter": 55
+      },
+      "antworten": [
+        {
+          "text": "Durchziehen",
+          "art": "arbeiten",
+          "hinweis": "Gesundheit −20. Wer nie Pause macht, wird krank.",
+          "eff": {
+            "gesundheit": -20
+          }
+        },
+        {
+          "text": "Einen Monat Pause vom Job",
+          "art": "vernunft",
+          "hinweis": "Ein Monat ohne Jobgeld, dafür Gesundheit +15.",
+          "eff": {
+            "jobPause": 1,
+            "gesundheit": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "T21",
+      "typ": "Abzocke",
+      "emoji": "🚀",
+      "titel": "MoonKatze-Coin",
+      "text": "Alle reden vom MoonKatze-Coin: „+300 % in einer Woche! Zum Mond!“ 🚀",
+      "alter": [
+        16,
+        17
+      ],
+      "gewicht": 1,
+      "pause": 18,
+      "antworten": [
+        {
+          "text": "100 € reinstecken",
+          "art": "zocken",
+          "hinweis": "Hype-Coins sind Glücksspiel. Meistens ist das Geld danach fast weg.",
+          "eff": {
+            "geld": -100,
+            "zufall": [
+              {
+                "p": 0.15,
+                "eff": {
+                  "spaeter": {
+                    "in": 2,
+                    "text": "Glück gehabt: Du verkaufst rechtzeitig für 250 €. Das klappt selten!",
+                    "eff": {
+                      "rein": 250,
+                      "label": "MoonKatze verkauft",
+                      "laune": 5
+                    }
+                  }
+                }
+              },
+              {
+                "p": 0.85,
+                "eff": {
+                  "spaeter": {
+                    "in": 2,
+                    "text": "Der MoonKatze-Coin ist abgestürzt. Von 100 € sind noch 8 € übrig.",
+                    "eff": {
+                      "rein": 8,
+                      "label": "MoonKatze-Reste",
+                      "laune": -8
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "text": "100 € lieber sparen",
+          "art": "sparen",
+          "hinweis": "Langweilig, aber sicher.",
+          "eff": {
+            "laune": -2,
+            "text": "Die 100 € bleiben in der Spardose. Sicher ist sicher."
+          }
+        },
+        {
+          "text": "Finger weg",
+          "art": "vernunft",
+          "hinweis": "Klug: Was zu gut klingt, ist meistens nicht wahr.",
+          "eff": {
+            "flag": {
+              "abzockeErkannt": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "X01",
+      "typ": "Laune",
+      "emoji": "🌧️",
+      "titel": "Durchhänger",
+      "system": "laune",
+      "pause": 6,
+      "text": "Du hast auf gar nichts mehr Lust. Alles nervt.",
+      "antworten": [
+        {
+          "text": "Mit Freunden was unternehmen",
+          "art": "ausgeben",
+          "hinweis": "Kostet etwa 20 €, hebt die Laune deutlich (+15).",
+          "eff": {
+            "geld": -20,
+            "laune": 15,
+            "freunde": 8
+          }
+        },
+        {
+          "text": "Rausgehen und Sport machen",
+          "art": "sparen",
+          "hinweis": "Kostenlos: Laune +8, Gesundheit +5.",
+          "eff": {
+            "laune": 8,
+            "gesundheit": 5,
+            "freunde": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "X02",
+      "typ": "Gesundheit",
+      "emoji": "🤒",
+      "titel": "Ab ins Bett!",
+      "system": "gesundheit",
+      "pause": 4,
+      "text": "Hatschi! 🤒 Zu wenig Schlaf, zu viel Stress. Dein Körper zieht die Notbremse.",
+      "antworten": [
+        {
+          "text": "Auskurieren 🛌",
+          "art": "vernunft",
+          "hinweis": "Einen Monat kein Jobgeld. Pausen sind billiger als richtig krank werden.",
+          "eff": {
+            "jobPause": 1,
+            "gesundheit": 25,
+            "laune": -3,
+            "flag": {
+              "warKrank": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N01",
+      "typ": "Bonus",
+      "emoji": "🐷",
+      "titel": "Ein Sparschwein!",
+      "alter": [
+        8,
+        8
+      ],
+      "einmal": true,
+      "gewicht": 8,
+      "abMonat": 0,
+      "text": "Opa schenkt dir ein Sparschwein. Damit es nicht hungert, füttert er es gleich mit 5 €. 🐷",
+      "antworten": [
+        {
+          "text": "Danke Opa! Bleibt drin 🐷",
+          "art": "sparen",
+          "hinweis": "Dein erstes Erspartes! Ein bisschen schade ist es schon (Laune −).",
+          "eff": {
+            "rein": 5,
+            "label": "Von Opa",
+            "sparen": 5,
+            "laune": -2
+          }
+        },
+        {
+          "text": "Gleich zum Kiosk 🍬",
+          "art": "ausgeben",
+          "hinweis": "Lecker, aber das Schwein ist wieder leer.",
+          "eff": {
+            "rein": 5,
+            "label": "Von Opa",
+            "geld": -5,
+            "laune": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "N02",
+      "typ": "Alltag",
+      "emoji": "📚",
+      "titel": "Das Comic-Heft",
+      "alter": [
+        8,
+        10
+      ],
+      "pause": 10,
+      "text": "Am Kiosk gibt es ein Comic-Heft mit Spielzeug-Extra für 5 €.",
+      "antworten": [
+        {
+          "text": "Kaufen",
+          "art": "ausgeben",
+          "hinweis": "Das Spielzeug ist nach einer Woche kaputt, das Heft bleibt.",
+          "eff": {
+            "geld": -5,
+            "laune": 4,
+            "ding": {
+              "id": "comic",
+              "emoji": "📚",
+              "name": "Comic-Sammlung"
+            },
+            "freunde": 2
+          }
+        },
+        {
+          "text": "In der Bücherei ausleihen",
+          "art": "sparen",
+          "hinweis": "Kostenlos, ohne Spielzeug.",
+          "eff": {
+            "laune": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "N03",
+      "typ": "Kette",
+      "emoji": "🧱",
+      "titel": "Das Bauset",
+      "alter": [
+        9,
+        10
+      ],
+      "einmal": true,
+      "text": "Im Prospekt ist ein tolles Bauset mit Ritterburg. Es kostet 30 €.",
+      "antworten": [
+        {
+          "text": "Darauf sparen (2 Monate)",
+          "art": "sparen",
+          "hinweis": "Wer wartet, kauft es selbst!",
+          "eff": {
+            "folge": {
+              "karte": "N03b",
+              "in": 2
+            }
+          }
+        },
+        {
+          "text": "Auf den Wunschzettel",
+          "art": "vernunft",
+          "hinweis": "Kostet nichts, aber bis Weihnachten ist es noch lange hin.",
+          "eff": {
+            "laune": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "N03b",
+      "typ": "Kette",
+      "emoji": "🏰",
+      "titel": "Die Ritterburg",
+      "nurFolge": true,
+      "text": "Zwei Monate sind um. Reicht dein Geld für die Ritterburg (30 €)?",
+      "antworten": [
+        {
+          "text": "Kaufen! 🏰",
+          "art": "ausgeben",
+          "hinweis": "Selbst erspart. Stolz!",
+          "eff": {
+            "geld": -30,
+            "laune": 15,
+            "ding": {
+              "id": "ritterburg",
+              "emoji": "🏰",
+              "name": "Ritterburg"
+            }
+          }
+        },
+        {
+          "text": "Doch nicht",
+          "art": "sparen",
+          "hinweis": "Geld bleibt in der Spardose.",
+          "eff": {}
+        }
+      ]
+    },
+    {
+      "id": "N04",
+      "typ": "Alltag",
+      "emoji": "🥐",
+      "titel": "Hunger nach der Schule",
+      "alter": [
+        11,
+        13
+      ],
+      "pause": 12,
+      "text": "Auf dem Heimweg liegt ein Bäcker. Die anderen holen sich jeden Tag was.",
+      "antworten": [
+        {
+          "text": "Jeden Tag ein Teilchen",
+          "art": "ausgeben",
+          "hinweis": "Etwa 15 € im Monat. Lecker, aber teuer.",
+          "eff": {
+            "laufend": {
+              "id": "baecker",
+              "name": "Bäcker jeden Tag",
+              "betrag": -15,
+              "monate": 6,
+              "laune": 0.5,
+              "gesundheit": -0.5
+            }
+          }
+        },
+        {
+          "text": "Einmal die Woche",
+          "art": "vernunft",
+          "hinweis": "Etwa 4 € im Monat.",
+          "eff": {
+            "laufend": {
+              "id": "baecker",
+              "name": "Bäcker einmal die Woche",
+              "betrag": -4,
+              "monate": 6,
+              "laune": 0.3
+            }
+          }
+        },
+        {
+          "text": "Brot von zu Hause mitnehmen",
+          "art": "sparen",
+          "hinweis": "Kostet nichts.",
+          "eff": {
+            "gesundheit": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "N05",
+      "typ": "Falle",
+      "emoji": "💎",
+      "titel": "1.000 Diamanten",
+      "alter": [
+        11,
+        13
+      ],
+      "pause": 10,
+      "text": "In deinem Handyspiel gibt es „1.000 Diamanten“ für 9,99 €. Damit geht alles schneller.",
+      "antworten": [
+        {
+          "text": "Kaufen",
+          "art": "zocken",
+          "hinweis": "Diamanten verstecken, was es wirklich kostet. Nach drei Tagen sind sie weg.",
+          "eff": {
+            "geld": -10,
+            "laune": 3,
+            "flag": {
+              "zockt": true
+            },
+            "spaeter": {
+              "in": 1,
+              "text": "Die Diamanten sind aufgebraucht. Das Spiel will schon wieder neue …",
+              "eff": {
+                "laune": -3
+              }
+            }
+          }
+        },
+        {
+          "text": "Lieber langsam spielen",
+          "art": "sparen",
+          "hinweis": "Dauert länger, kostet nichts.",
+          "eff": {}
+        }
+      ]
+    },
+    {
+      "id": "N06",
+      "typ": "Alltag",
+      "emoji": "🍔",
+      "titel": "Fast Food mit Freunden",
+      "alter": [
+        12,
+        15
+      ],
+      "pause": 6,
+      "text": "Nach der Schule gehen alle zusammen Burger essen.",
+      "antworten": [
+        {
+          "text": "Mitgehen und essen",
+          "art": "ausgeben",
+          "hinweis": "Etwa 8 €, dafür Spaß mit allen.",
+          "eff": {
+            "geld": -8,
+            "laune": 6,
+            "freunde": 5
+          }
+        },
+        {
+          "text": "Mitgehen, nur ein Getränk",
+          "art": "vernunft",
+          "hinweis": "2 €, und du bist trotzdem dabei.",
+          "eff": {
+            "geld": -2,
+            "laune": 4,
+            "freunde": 4
+          }
+        },
+        {
+          "text": "Nach Hause gehen",
+          "art": "sparen",
+          "hinweis": "Kein Geld weg, aber du verpasst was.",
+          "eff": {
+            "laune": -4,
+            "freunde": -4
+          }
+        }
+      ]
+    },
+    {
+      "id": "N07",
+      "typ": "Falle",
+      "emoji": "✨",
+      "titel": "Alle haben das!",
+      "alter": [
+        12,
+        13
+      ],
+      "pause": 10,
+      "text": "In der Klasse haben gerade alle {ding}. Kostet {betrag} €.",
+      "varianten": [
+        {
+          "ding": "diese Glitzer-Trinkflasche",
+          "betrag": 25
+        },
+        {
+          "ding": "diese leuchtenden Kopfhörer",
+          "betrag": 30
+        },
+        {
+          "ding": "dieses Knet-Schleim-Set",
+          "betrag": 15
+        },
+        {
+          "ding": "diese Fan-Kappe von dem Streamer",
+          "betrag": 20
+        }
+      ],
+      "antworten": [
+        {
+          "text": "Kaufen",
+          "art": "ausgeben",
+          "hinweis": "Dazugehören fühlt sich gut an. Aber Trends sind schnell vorbei.",
+          "eff": {
+            "geld": "-$betrag",
+            "laune": 8,
+            "spaeter": {
+              "in": 2,
+              "text": "Keiner redet mehr über {ding}. Der nächste Trend ist da.",
+              "eff": {
+                "laune": -6
+              }
+            },
+            "freunde": 3
+          }
+        },
+        {
+          "text": "Nö, brauch ich nicht",
+          "art": "sparen",
+          "hinweis": "Geld bleibt, und in 2 Monaten redet eh keiner mehr davon.",
+          "eff": {
+            "laune": -2,
+            "freunde": -2
+          }
+        }
+      ]
+    },
+    {
+      "id": "N08",
+      "typ": "Alltag",
+      "emoji": "🎬",
+      "titel": "Kino mit Freunden",
+      "alter": [
+        11,
+        15
+      ],
+      "pause": 8,
+      "text": "Der neue Film läuft! Alle wollen am Samstag ins Kino.",
+      "antworten": [
+        {
+          "text": "Kino mit Popcorn und Cola",
+          "art": "ausgeben",
+          "hinweis": "Etwa 16 €, voller Spaß.",
+          "eff": {
+            "geld": -16,
+            "laune": 8,
+            "freunde": 6
+          }
+        },
+        {
+          "text": "Nur Kino",
+          "art": "vernunft",
+          "hinweis": "Etwa 9 €.",
+          "eff": {
+            "geld": -9,
+            "laune": 6,
+            "freunde": 5
+          }
+        },
+        {
+          "text": "Filmabend bei dir zu Hause",
+          "art": "sparen",
+          "hinweis": "Kostenlos und gemütlich.",
+          "eff": {
+            "laune": 4,
+            "freunde": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "N09",
+      "typ": "Alltag",
+      "emoji": "🎁",
+      "titel": "{freund} hat Geburtstag",
+      "alter": [
+        8,
+        12
+      ],
+      "pause": 10,
+      "text": "{freund} hat dich zum Geburtstag eingeladen. Was schenkst du?",
+      "varianten": [
+        {
+          "freund": "Paul"
+        },
+        {
+          "freund": "Hanna"
+        },
+        {
+          "freund": "Can"
+        },
+        {
+          "freund": "Lina"
+        }
+      ],
+      "antworten": [
+        {
+          "text": "Was Großes für 10 €",
+          "art": "ausgeben",
+          "hinweis": "Großzügig! Doppelt so viel Freude wie das kleine Geschenk.",
+          "eff": {
+            "geld": -10,
+            "laune": 4,
+            "freunde": 10
+          }
+        },
+        {
+          "text": "Was Kleines für 5 €",
+          "art": "vernunft",
+          "hinweis": "Passt! {freund} freut sich.",
+          "eff": {
+            "geld": -5,
+            "laune": 2,
+            "freunde": 5
+          }
+        },
+        {
+          "text": "Selbst basteln ✂️",
+          "art": "sparen",
+          "hinweis": "Kostet nichts, aber Basteln ist Arbeit und dauert (Laune −). Ein bisschen freut sich {freund} trotzdem.",
+          "eff": {
+            "laune": -3,
+            "freunde": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "N10",
+      "typ": "Falle",
+      "emoji": "🛒",
+      "titel": "Nur heute −70 %!",
+      "alter": [
+        13,
+        15
+      ],
+      "pause": 12,
+      "text": "Ein Online-Shop zeigt dir Werbung: „Nur heute! Kopfhörer statt 130 € nur 39 €!“",
+      "antworten": [
+        {
+          "text": "Schnell bestellen",
+          "art": "zocken",
+          "hinweis": "Der „alte Preis“ war oft nie echt. Und die Qualität?",
+          "eff": {
+            "geld": -39,
+            "zufall": [
+              {
+                "p": 0.6,
+                "text": "Die Kopfhörer sind Plastikschrott. Nach 3 Wochen kaputt.",
+                "eff": {
+                  "laune": -5
+                }
+              },
+              {
+                "p": 0.4,
+                "text": "Geht so. Klingt okay.",
+                "eff": {
+                  "laune": 3
+                }
+              }
+            ]
+          }
+        },
+        {
+          "text": "Erst Bewertungen lesen",
+          "art": "vernunft",
+          "hinweis": "Schlau: Viele „Schnäppchen“ fliegen so auf.",
+          "eff": {
+            "laune": 1,
+            "flag": {
+              "abzockeErkannt": true
+            }
+          }
+        },
+        {
+          "text": "Brauche ich nicht",
+          "art": "sparen",
+          "hinweis": "Werbung will, dass du schnell kaufst.",
+          "eff": {}
+        }
+      ]
+    },
+    {
+      "id": "N11",
+      "typ": "Side-Hustle",
+      "emoji": "🍼",
+      "titel": "Babysitten",
+      "alter": [
+        14,
+        17
+      ],
+      "einmal": true,
+      "text": "Die Nachbarn fragen, ob du jeden Freitag auf ihre Kleine aufpasst. 10 € die Stunde.",
+      "antworten": [
+        {
+          "text": "Ja, jeden Freitag",
+          "art": "arbeiten",
+          "hinweis": "+40 € im Monat, Freitagabend ist weg.",
+          "eff": {
+            "laufend": {
+              "id": "babysitten",
+              "name": "Babysitten",
+              "betrag": 40,
+              "laune": -0.5,
+              "job": true
+            }
+          }
+        },
+        {
+          "text": "Nur ab und zu",
+          "art": "vernunft",
+          "hinweis": "Einmal 20 €.",
+          "eff": {
+            "rein": 20,
+            "label": "Babysitten"
+          }
+        },
+        {
+          "text": "Nein danke",
+          "art": "ausgeben",
+          "hinweis": "Freitag bleibt frei.",
+          "eff": {}
+        }
+      ]
+    },
+    {
+      "id": "N12",
+      "typ": "Alltag",
+      "emoji": "🎤",
+      "titel": "Konzert!",
+      "alter": [
+        15,
+        17
+      ],
+      "pause": 12,
+      "text": "Deine Lieblingsband spielt in der Nähe. Das Ticket kostet 85 €.",
+      "antworten": [
+        {
+          "text": "Ticket kaufen 🎶",
+          "art": "ausgeben",
+          "hinweis": "Ein Abend, an den du lange denkst.",
+          "eff": {
+            "geld": -85,
+            "laune": 15,
+            "ding": {
+              "id": "poster",
+              "emoji": "🎤",
+              "name": "Konzert-Poster"
+            },
+            "freunde": 6
+          }
+        },
+        {
+          "text": "Stream mit Freunden zu Hause",
+          "art": "sparen",
+          "hinweis": "Nicht dasselbe, aber kostenlos.",
+          "eff": {
+            "laune": 2,
+            "freunde": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "N13",
+      "typ": "Alltag",
+      "emoji": "🚌",
+      "titel": "Die Abschlussfahrt",
+      "alter": [
+        16,
+        17
+      ],
+      "einmal": true,
+      "text": "Abschlussfahrt! Mama und Papa zahlen 200 €, den Rest und dein Reisegeld zahlst du.",
+      "antworten": [
+        {
+          "text": "Mitfahren, mit 150 € Reisegeld",
+          "art": "ausgeben",
+          "hinweis": "Unvergesslich, aber teuer.",
+          "eff": {
+            "geld": -250,
+            "laune": 18,
+            "ding": {
+              "id": "fahrtfoto",
+              "emoji": "📸",
+              "name": "Foto von der Abschlussfahrt"
+            },
+            "freunde": 10
+          }
+        },
+        {
+          "text": "Mitfahren, sparsam (50 €)",
+          "art": "vernunft",
+          "hinweis": "Dabei sein ist alles.",
+          "eff": {
+            "geld": -150,
+            "laune": 14,
+            "ding": {
+              "id": "fahrtfoto",
+              "emoji": "📸",
+              "name": "Foto von der Abschlussfahrt"
+            },
+            "freunde": 8
+          }
+        },
+        {
+          "text": "Zu Hause bleiben",
+          "art": "sparen",
+          "hinweis": "Geld bleibt, aber du verpasst die Fahrt mit der ganzen Stufe.",
+          "eff": {
+            "laune": -12,
+            "freunde": -10
+          }
+        }
+      ]
+    },
+    {
+      "id": "N14",
+      "typ": "Falle",
+      "emoji": "👗",
+      "titel": "Das Abschluss-Outfit",
+      "alter": [
+        17,
+        17
+      ],
+      "einmal": true,
+      "text": "Zum Abschlussball brauchst du ein schickes Outfit.",
+      "antworten": [
+        {
+          "text": "Neu kaufen (180 €)",
+          "art": "ausgeben",
+          "hinweis": "Sieht super aus. Trägst du danach wohl nie wieder.",
+          "eff": {
+            "geld": -180,
+            "laune": 10,
+            "ding": {
+              "id": "outfit",
+              "emoji": "👗",
+              "name": "Abschluss-Outfit"
+            }
+          }
+        },
+        {
+          "text": "Gebraucht (50 €)",
+          "art": "vernunft",
+          "hinweis": "Schick und günstig.",
+          "eff": {
+            "geld": -50,
+            "laune": 7
+          }
+        },
+        {
+          "text": "Von Cousine/Cousin leihen",
+          "art": "sparen",
+          "hinweis": "Kostenlos!",
+          "eff": {
+            "laune": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "N15",
+      "typ": "Kette",
+      "emoji": "🚗",
+      "titel": "Führerschein mit 17?",
+      "alter": [
+        17,
+        17
+      ],
+      "einmal": true,
+      "gewicht": 6,
+      "text": "Mit 17 kannst du den Führerschein machen und mit Mama oder Papa fahren. Kosten: etwa 3.200 €.",
+      "antworten": [
+        {
+          "text": "Jetzt anmelden (3.200 €)",
+          "art": "ausgeben",
+          "hinweis": "Geht nur, wenn du richtig gespart hast.",
+          "eff": {
+            "geld": -3200,
+            "laune": 15,
+            "flag": {
+              "fuehrerschein": true
+            },
+            "ding": {
+              "id": "fuehrerschein",
+              "emoji": "🪪",
+              "name": "Führerschein"
+            }
+          }
+        },
+        {
+          "text": "Eltern zahlen die Hälfte, du 1.600 €",
+          "art": "vernunft",
+          "hinweis": "Ein guter Deal, wenn du die 1.600 € hast.",
+          "eff": {
+            "geld": -1600,
+            "laune": 12,
+            "flag": {
+              "fuehrerschein": true
+            },
+            "ding": {
+              "id": "fuehrerschein",
+              "emoji": "🪪",
+              "name": "Führerschein"
+            }
+          }
+        },
+        {
+          "text": "Bis nach 18 warten",
+          "art": "sparen",
+          "hinweis": "Keine Kosten jetzt, aber die anderen fahren schon.",
+          "eff": {
+            "laune": -5
+          }
+        }
+      ]
+    },
+    {
+      "id": "N16",
+      "typ": "Wissen",
+      "emoji": "🎓",
+      "titel": "Was kommt nach der Schule?",
+      "alter": [
+        17,
+        17
+      ],
+      "einmal": true,
+      "gewicht": 6,
+      "text": "Die Schule ist bald vorbei. Was willst du danach machen?",
+      "antworten": [
+        {
+          "text": "Ausbildung 🔧",
+          "art": "arbeiten",
+          "hinweis": "Ab dem ersten Monat eigenes Geld.",
+          "eff": {
+            "flag": {
+              "plan": "Ausbildung"
+            }
+          }
+        },
+        {
+          "text": "Studium 📚",
+          "art": "vernunft",
+          "hinweis": "Erst mal wenig Geld, später oft mehr.",
+          "eff": {
+            "flag": {
+              "plan": "Studium"
+            }
+          }
+        },
+        {
+          "text": "Weiß ich noch nicht",
+          "art": "sparen",
+          "hinweis": "Auch okay. Das große Spiel ab 18 fragt dich wieder.",
+          "eff": {
+            "flag": {
+              "plan": "offen"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N17",
+      "typ": "Wissen",
+      "emoji": "🧮",
+      "titel": "Onkel Ralfs Zaubertrick",
+      "alter": [
+        15,
+        16
+      ],
+      "einmal": true,
+      "gewicht": 6,
+      "text": "Onkel Ralf grinst: „50 € im Monat ab 18 werden bis 65 über 150.000 €. Wer erst mit 30 anfängt: nur 70.000 €.“",
+      "antworten": [
+        {
+          "text": "Krass! Merk ich mir für 18 📝",
+          "art": "sparen",
+          "hinweis": "Ab 18 kannst du das im großen Spiel ausprobieren.",
+          "eff": {
+            "flag": {
+              "zinsWissen": true
+            },
+            "laune": 2
+          }
+        },
+        {
+          "text": "Langweilig",
+          "art": "ausgeben",
+          "hinweis": "Schade, das ist einer der wichtigsten Tricks überhaupt.",
+          "eff": {}
+        }
+      ]
+    },
+    {
+      "id": "N18",
+      "typ": "Pech",
+      "emoji": "📱",
+      "titel": "Display gesprungen",
+      "alter": [
+        11,
+        13
+      ],
+      "einmal": true,
+      "bedingung": {
+        "flag": "handy",
+        "nichtFlag": "huelle"
+      },
+      "text": "Dein Handy ist runtergefallen. Das Display hat einen Sprung. Reparatur: 60 €.",
+      "antworten": [
+        {
+          "text": "Reparieren lassen (60 €)",
+          "art": "sparen",
+          "hinweis": "Gut, wenn du Rücklagen hast.",
+          "eff": {
+            "geld": -60,
+            "flag": {
+              "huelle": true
+            },
+            "text": "Repariert. Und jetzt kommt eine Hülle drauf!"
+          }
+        },
+        {
+          "text": "Im Haushalt helfen 🧹",
+          "art": "ausgeben",
+          "hinweis": "Die Eltern zahlen, du hilfst 3 Monate extra mit (Laune −).",
+          "eff": {
+            "laufend": {
+              "id": "haushalt",
+              "name": "Im Haushalt mithelfen",
+              "betrag": 0,
+              "monate": 3,
+              "laune": -2
+            },
+            "flag": {
+              "huelle": true
+            }
+          }
+        },
+        {
+          "text": "Mit Sprung weiterleben",
+          "art": "vernunft",
+          "hinweis": "Kostet nichts, nervt aber (Laune −).",
+          "eff": {
+            "laufend": {
+              "id": "sprung",
+              "name": "Display mit Sprung",
+              "betrag": 0,
+              "monate": 6,
+              "laune": -1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "N19",
+      "typ": "Kette",
+      "emoji": "🛡️",
+      "titel": "Eine Handyhülle?",
+      "alter": [
+        10,
+        12
+      ],
+      "einmal": true,
+      "bedingung": {
+        "flag": "handy"
+      },
+      "text": "Eine stabile Handyhülle kostet 10 €.",
+      "antworten": [
+        {
+          "text": "Kaufen",
+          "art": "vernunft",
+          "hinweis": "Vorsorge ist billiger als Reparatur.",
+          "eff": {
+            "geld": -10,
+            "flag": {
+              "huelle": true
+            }
+          }
+        },
+        {
+          "text": "Brauche ich nicht",
+          "art": "ausgeben",
+          "hinweis": "Hoffentlich fällt es nie runter …",
+          "eff": {}
+        }
+      ]
+    },
+    {
+      "id": "N20",
+      "typ": "Side-Hustle",
+      "emoji": "🛍️",
+      "titel": "Hilfe beim Tragen",
+      "alter": [
+        9,
+        13
+      ],
+      "pause": 8,
+      "text": "Frau Schmitz von nebenan hat schwere Einkäufe. Hilfst du ihr?",
+      "antworten": [
+        {
+          "text": "Klar!",
+          "art": "arbeiten",
+          "hinweis": "Gutes Gefühl. Vielleicht gibt es ein kleines Dankeschön.",
+          "eff": {
+            "laune": 3,
+            "zufall": [
+              {
+                "p": 0.6,
+                "text": "Frau Schmitz steckt dir 3 € zu. Danke!",
+                "eff": {
+                  "rein": 3,
+                  "label": "Dankeschön von Frau Schmitz"
+                }
+              },
+              {
+                "p": 0.4,
+                "text": "Frau Schmitz bedankt sich herzlich.",
+                "eff": {
+                  "laune": 2
+                }
+              }
+            ],
+            "freunde": 2
+          }
+        },
+        {
+          "text": "Keine Lust",
+          "art": "ausgeben",
+          "hinweis": "Okay, aber nett wär's gewesen.",
+          "eff": {
+            "laune": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "N21",
+      "typ": "Alltag",
+      "emoji": "🍦",
+      "titel": "Ab ins Freibad",
+      "alter": [
+        8,
+        11
+      ],
+      "kalender": [
+        5,
+        6,
+        7
+      ],
+      "pause": 10,
+      "text": "Es ist heiß! Du gehst mit Freunden ins Freibad. Eintritt zahlen Mama und Papa. Eis für 2 €?",
+      "antworten": [
+        {
+          "text": "Eis! 🍦",
+          "art": "ausgeben",
+          "hinweis": "Lecker bei der Hitze.",
+          "eff": {
+            "geld": -2,
+            "laune": 4,
+            "freunde": 2
+          }
+        },
+        {
+          "text": "Wasser reicht",
+          "art": "sparen",
+          "hinweis": "Geld bleibt.",
+          "eff": {}
+        }
+      ]
+    },
+    {
+      "id": "N22",
+      "typ": "Alltag",
+      "emoji": "🥳",
+      "titel": "Deine Geburtstagsparty!",
+      "alter": [
+        8,
+        14
+      ],
+      "geburtstag": true,
+      "pause": 11,
+      "text": "Du hast Geburtstag! Mama und Papa backen den Kuchen. Für Spiele, Deko und Mitgebsel bist du zuständig.",
+      "antworten": [
+        {
+          "text": "Große Party mit allen 🎉 (30 €)",
+          "hinweis": "Teuer, aber deine Freunde reden noch wochenlang davon.",
+          "art": "genuss",
+          "eff": {
+            "geld": -30,
+            "laune": 10,
+            "freunde": 14,
+            "flag": {
+              "grossParty": true
+            }
+          }
+        },
+        {
+          "text": "Kleine Feier mit drei Freunden (10 €)",
+          "hinweis": "Gemütlich und günstig.",
+          "art": "vernunft",
+          "eff": {
+            "geld": -10,
+            "laune": 6,
+            "freunde": 7
+          }
+        },
+        {
+          "text": "Nur mit der Familie",
+          "hinweis": "Kostet nichts. Deine Freunde wundern sich ein bisschen.",
+          "art": "sparen",
+          "eff": {
+            "laune": 1,
+            "freunde": -6
+          }
+        }
+      ]
+    },
+    {
+      "id": "N23",
+      "typ": "Alltag",
+      "emoji": "🧸",
+      "titel": "{freund} will zu dir!",
+      "alter": [
+        8,
+        13
+      ],
+      "pause": 5,
+      "bedingung": {
+        "zimmerMin": 3
+      },
+      "varianten": [
+        {
+          "freund": "Tim"
+        },
+        {
+          "freund": "Mia"
+        },
+        {
+          "freund": "Jonas"
+        },
+        {
+          "freund": "Sophie"
+        },
+        {
+          "freund": "Ali"
+        },
+        {
+          "freund": "Emma"
+        }
+      ],
+      "text": "„Bei dir kann man so cool spielen!“ {freund} will heute Nachmittag vorbeikommen.",
+      "antworten": [
+        {
+          "text": "Klar, komm vorbei! 🎲",
+          "hinweis": "Deine Sachen machen zu zweit doppelt Spaß.",
+          "art": "vernunft",
+          "eff": {
+            "laune": 5,
+            "freunde": 6
+          }
+        },
+        {
+          "text": "Mit Pizza-Snack (5 €)",
+          "hinweis": "Noch gemütlicher.",
+          "art": "genuss",
+          "eff": {
+            "geld": -5,
+            "laune": 7,
+            "freunde": 9
+          }
+        },
+        {
+          "text": "Lieber allein spielen",
+          "hinweis": "Auch okay, aber {freund} ist etwas enttäuscht.",
+          "art": "sparen",
+          "eff": {
+            "freunde": -4
+          }
+        }
+      ]
+    },
+    {
+      "id": "X03",
+      "typ": "Laune",
+      "system": true,
+      "pause": 6,
+      "emoji": "😶",
+      "titel": "Irgendwie allein",
+      "text": "In letzter Zeit hat keiner Zeit für dich. Die anderen unternehmen ohne dich was.",
+      "antworten": [
+        {
+          "text": "Leute einladen (5 € Snacks)",
+          "hinweis": "Einfach mal wieder einladen wirkt Wunder.",
+          "art": "genuss",
+          "eff": {
+            "geld": -5,
+            "freunde": 15,
+            "laune": 4
+          }
+        },
+        {
+          "text": "Im Verein reinschnuppern",
+          "hinweis": "Kostet nichts, neue Leute!",
+          "art": "vernunft",
+          "eff": {
+            "freunde": 10,
+            "laune": 2,
+            "gesundheit": 3
+          }
+        }
+      ]
+    }
+  ],
+  "wuensche": [
+    {
+      "id": "fussball",
+      "emoji": "⚽",
+      "name": "Neuer Fußball",
+      "preis": 15,
+      "alter": [
+        8,
+        10
+      ]
+    },
+    {
+      "id": "malkasten",
+      "emoji": "🎨",
+      "name": "Riesen-Malkasten",
+      "preis": 18,
+      "alter": [
+        8,
+        10
+      ]
+    },
+    {
+      "id": "einhorn",
+      "emoji": "🦄",
+      "name": "Kuschel-Einhorn",
+      "preis": 20,
+      "alter": [
+        8,
+        10
+      ]
+    },
+    {
+      "id": "drachen",
+      "emoji": "🪁",
+      "name": "Lenkdrachen",
+      "preis": 25,
+      "alter": [
+        8,
+        11
+      ]
+    },
+    {
+      "id": "bauset",
+      "emoji": "🧱",
+      "name": "Großes Bauset",
+      "preis": 45,
+      "alter": [
+        8,
+        11
+      ]
+    },
+    {
+      "id": "tretroller",
+      "emoji": "🛴",
+      "name": "Tretroller",
+      "preis": 60,
+      "alter": [
+        8,
+        11
+      ]
+    },
+    {
+      "id": "rcauto",
+      "emoji": "🏎️",
+      "name": "Ferngesteuertes Auto",
+      "preis": 70,
+      "alter": [
+        8,
+        12
+      ]
+    },
+    {
+      "id": "fahrrad",
+      "emoji": "🚲",
+      "name": "Neues Fahrrad",
+      "preis": 120,
+      "alter": [
+        8,
+        12
+      ]
+    },
+    {
+      "id": "aquarium",
+      "emoji": "🐠",
+      "name": "Aquarium",
+      "preis": 80,
+      "alter": [
+        10,
+        13
+      ]
+    },
+    {
+      "id": "teleskop",
+      "emoji": "🔭",
+      "name": "Teleskop",
+      "preis": 110,
+      "alter": [
+        10,
+        14
+      ]
+    },
+    {
+      "id": "kopfhoerer",
+      "emoji": "🎧",
+      "name": "Kopfhörer",
+      "preis": 40,
+      "alter": [
+        11,
+        14
+      ]
+    },
+    {
+      "id": "lautsprecher",
+      "emoji": "🔊",
+      "name": "Bluetooth-Lautsprecher",
+      "preis": 50,
+      "alter": [
+        11,
+        15
+      ]
+    },
+    {
+      "id": "spiel",
+      "emoji": "🕹️",
+      "name": "Neues Videospiel",
+      "preis": 60,
+      "alter": [
+        11,
+        17
+      ]
+    },
+    {
+      "id": "longboard",
+      "emoji": "🛹",
+      "name": "Longboard",
+      "preis": 90,
+      "alter": [
+        12,
+        15
+      ]
+    },
+    {
+      "id": "gitarre",
+      "emoji": "🎸",
+      "name": "Gitarre",
+      "preis": 150,
+      "alter": [
+        11,
+        16
+      ]
+    },
+    {
+      "id": "gamingstuhl",
+      "emoji": "🪑",
+      "name": "Gaming-Stuhl",
+      "preis": 180,
+      "alter": [
+        14,
+        17
+      ]
+    },
+    {
+      "id": "smartwatch",
+      "emoji": "⌚",
+      "name": "Smartwatch",
+      "preis": 200,
+      "alter": [
+        14,
+        17
+      ]
+    },
+    {
+      "id": "kamera",
+      "emoji": "📷",
+      "name": "Kamera",
+      "preis": 300,
+      "alter": [
+        14,
+        17
+      ]
+    },
+    {
+      "id": "drohne",
+      "emoji": "🚁",
+      "name": "Drohne",
+      "preis": 350,
+      "alter": [
+        14,
+        17
+      ]
+    },
+    {
+      "id": "konsole",
+      "emoji": "🎮",
+      "name": "Spielkonsole",
+      "preis": 450,
+      "alter": [
+        13,
+        17
+      ]
+    },
+    {
+      "id": "urlaub",
+      "emoji": "🏝️",
+      "name": "Urlaub mit Freunden",
+      "preis": 600,
+      "alter": [
+        16,
+        17
+      ]
+    },
+    {
+      "id": "laptop",
+      "emoji": "💻",
+      "name": "Eigener Laptop",
+      "preis": 700,
+      "alter": [
+        15,
+        17
+      ]
+    },
+    {
+      "id": "auto",
+      "emoji": "🚗",
+      "name": "Erstes Auto (gebraucht)",
+      "preis": 3000,
+      "alter": [
+        17,
+        17
+      ]
+    }
+  ]
+}
