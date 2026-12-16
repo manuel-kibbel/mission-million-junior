@@ -230,9 +230,15 @@
     const k = E.karten[s.akt.karte]; const a = k.antworten[idx];
     s.akt.antwort = idx;
     anwenden(s, a.eff, k.titel);
+    // Zählt als „sich was gönnen“: Ausgeben-Antworten, Dinge fürs Zimmer, Geld für Spaß oder Freunde (Geschenke, Kino …)
+    const e = a.eff || {};
+    if (a.art === 'ausgeben' || e.ding || (Number(e.geld) < 0 && ((e.laune || 0) > 0 || (e.freunde || 0) > 0))) s.akt.spass = true;
     ausSpardose(s);
     s.lebenslauf.push({ monat: s.monat, alter: E.alter(s), karte: k.id, titel: text(s, k.titel), antwort: text(s, a.text), art: a.art });
   };
+
+  // Hat man sich diesen Monat selbst etwas gegönnt? Laufende Kosten (Handy, Abo, Futter) und Rückzahlungen zählen NICHT (Manu, 16.12.)
+  E.gegoennt = (s) => !!(s.akt && ((s.akt.kiosk && Object.keys(s.akt.kiosk).length) || s.akt.wunschGekauft || s.akt.spass));
 
   // wahl: was mit dem Rest im Portemonnaie passiert ('sparen' | 'halb' | 'ausgeben'), jeden Monat neu
   E.monatEnde = function (s, wahl) {
@@ -266,15 +272,16 @@
     const fAlt = s.freunde;
     if (plan.ausgeben >= 3 && wahl === 'ausgeben') s.freunde += r.freundeAusgeben || 4;
     else if (plan.ausgeben >= 3 && wahl === 'halb') s.freunde += r.freundeHalb || 2;
-    s.freunde += Math.min(r.freundeZimmerMax || 3, (s.zimmer || []).length * (r.freundeProDing || 0.25));
+    if (plan.ausgeben >= 3 && wahl !== 'sparen') akt.spass = true; // alte Halb/Alles-Wahl (Bot)
+    const gegoennt = E.gegoennt(s);
+    if (gegoennt) s.freunde += Math.min(r.freundeZimmerMax || 3, (s.zimmer || []).length * (r.freundeProDing || 0.25)); // Besuch kommt nur, wenn man auch was unternimmt
     // Verzicht: Wer Monat für Monat gar nichts für sich ausgibt, verliert nach und nach Laune
     const ausgegeben = akt.raus.reduce((x, p) => x + p.betrag, 0);
-    const kioskGekauft = !!(akt.kiosk && Object.keys(akt.kiosk).length) || !!akt.wunschGekauft;
-    if (ausgegeben < 3 && !kioskGekauft) {
+    if (!gegoennt) {
       s.verzicht = (s.verzicht || 0) + 1;
       const minus = Math.min(r.verzichtMax || 16, Math.pow(2, s.verzicht)); // 2, 4, 8, 16, 16 …
       s.laune -= minus;
-      s.freunde -= Math.min(r.freundeVerzichtMax || 4, s.verzicht); // wer nie mitmacht, ist öfter allein
+      s.freunde -= Math.min(r.freundeVerzichtMax || 6, 1 + s.verzicht); // wer nie mitmacht, verliert Freunde: −2, −3, −4 … bis −6
       akt.notizen.push(s.verzicht === 1 ? '🙁 Diesen Monat nichts für dich gekauft: Laune −' + minus + '.'
         : '🙁 Schon ' + s.verzicht + ' Monate nichts Schönes gekauft: Laune −' + minus + '. Gönn dir ab und zu was!');
     } else s.verzicht = 0;
@@ -311,10 +318,10 @@
       const diff = rund(s.etf * (f - 1)); s.etf += diff; s.statistik.etfGewinn += diff; akt.etfDiff = diff;
     }
     // Drift: Laune und Gesundheit pendeln sich ein, Grenzen
-    if (!launePlus && ausgegeben < 3 && !kioskGekauft) s.laune += (r.launeZiel - s.laune) * r.drift; // bei Halb-halb kein Einpendeln, damit +4/+8/+16 sichtbar sind
+    if (!launePlus && !gegoennt && s.laune < r.launeZiel) { /* kein Hochpendeln, wenn man sich nichts gönnt */ } else if (!launePlus && !gegoennt) s.laune += (r.launeZiel - s.laune) * r.drift; // bei Halb-halb kein Einpendeln, damit +4/+8/+16 sichtbar sind
     s.gesundheit += (r.gesundheitZiel - s.gesundheit) * (r.gesundheitDrift || r.drift);
     s.laune += launePlus;
-    s.freunde += ((r.freundeZiel || 50) - s.freunde) * (r.freundeDrift || 0.05);
+    if (gegoennt || s.freunde > (r.freundeZiel || 50)) s.freunde += ((r.freundeZiel || 50) - s.freunde) * (r.freundeDrift || 0.05);
     if (s.freunde < (r.rot || 25)) s.laune -= 2; // allein sein drückt auf die Laune
     s.freunde = klemm(Math.round(s.freunde * 10) / 10, 0, 100);
     if (Math.round(s.freunde) - Math.round(fAlt) <= -5) akt.notizen.push('👫 Deine Freunde haben dich diesen Monat kaum gesehen.');

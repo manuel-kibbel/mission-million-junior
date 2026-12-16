@@ -193,7 +193,7 @@
     const laune = (eff.laune || 0) + ((eff.laufend && eff.laufend.laune) ? eff.laufend.laune * 3 : 0);
     const ges = (eff.gesundheit || 0) + ((eff.laufend && eff.laufend.gesundheit) ? eff.laufend.gesundheit * 3 : 0);
     if (laune) L.push(`<span class="chip ${laune > 0 ? 'gut' : 'schlecht'}">😊${pfeil(laune)}</span>`);
-    if (ges) L.push(`<span class="chip ${ges > 0 ? 'gut' : 'schlecht'}">❤️${pfeil(ges)}</span>`);
+    if (ges && MM.alter(s) >= 18) L.push(`<span class="chip ${ges > 0 ? 'gut' : 'schlecht'}">❤️${pfeil(ges)}</span>`); // Kinderversion ohne Gesundheit
     if (eff.freunde) L.push(`<span class="chip ${eff.freunde > 0 ? 'gut' : 'schlecht'}">👫${pfeil(eff.freunde)}</span>`);
     if (eff.ding) L.push(`<span class="chip chipding">+${eff.ding.emoji} ins Zimmer</span>`);
     if (eff.zufall) L.push('<span class="chip zufall">🎲</span>');
@@ -267,7 +267,7 @@
   // Monatsende: 6 Kiosk-Kacheln (4 Laune, 2 Freunde), beliebig oft antippen, dann Rest in die Spardose
   function geldwahl() {
     const da = MM.geldDa(s), w = s.wunsch, bereit = MM.wunschBereit(s);
-    const gekauft = s.akt.raus.reduce((x, p) => x + p.betrag, 0) >= 3 || !!(s.akt.kiosk && Object.keys(s.akt.kiosk).length); // dann kostet Sparen keine Laune
+    const gekauft = MM.gegoennt(s); // dann kostet Sparen keine Laune
     const minus = Math.min(16, Math.pow(2, (s.verzicht || 0) + 1));
     const angebot = MM.kioskAngebot(s);
     const wirk = (v, e) => (v >= 0.5 ? `<span class="kw ${e === '👫' ? 'fr' : 'la'}">${e}+${Math.round(v)}</span>` : '');

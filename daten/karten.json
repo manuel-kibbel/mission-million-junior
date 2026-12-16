@@ -59,7 +59,7 @@
     "freundeHalb": 2,
     "freundeProDing": 0.25,
     "freundeZimmerMax": 3,
-    "freundeVerzichtMax": 4,
+    "freundeVerzichtMax": 6,
     "kiosk": {
       "8": [
         {
@@ -775,8 +775,7 @@
               "name": "Süßigkeiten jeden Tag",
               "betrag": -12,
               "monate": 6,
-              "laune": 1,
-              "gesundheit": -1
+              "laune": 1
             }
           }
         },
@@ -799,7 +798,7 @@
           "art": "sparen",
           "hinweis": "Kostet nichts und ist gesund.",
           "eff": {
-            "gesundheit": 5
+            "laune": -1
           }
         }
       ]
@@ -1192,8 +1191,7 @@
               "id": "verein",
               "name": "Fußballverein",
               "betrag": -10,
-              "laune": 1,
-              "gesundheit": 1
+              "laune": 1
             }
           }
         },
@@ -1206,8 +1204,7 @@
               "id": "couch",
               "name": "Wenig Bewegung",
               "betrag": 0,
-              "monate": 6,
-              "gesundheit": -1
+              "monate": 6
             }
           }
         }
@@ -1443,22 +1440,23 @@
         {
           "text": "Heute Nacht wieder zocken",
           "art": "arbeiten",
-          "hinweis": "Gesundheit −10. Müde lernt man schlecht, und das passiert dann öfter.",
+          "hinweis": "Mit den anderen online, das verbindet (Freunde ▲). Aber morgen bist du total müde (Laune ▼).",
           "eff": {
-            "gesundheit": -10,
             "schule": -2,
-            "freunde": -3
+            "freunde": 3,
+            "laune": -4
           }
         },
         {
           "text": "Handy abends weglegen",
           "art": "vernunft",
-          "hinweis": "Ausgeschlafen ist alles leichter (Gesundheit +5). Das Zocken ist dann erst mal kein Problem mehr.",
+          "hinweis": "Ausgeschlafen bist du viel besser drauf (Laune ▲). Die anderen zocken ohne dich weiter (Freunde ▼).",
           "eff": {
-            "gesundheit": 5,
             "flag": {
               "zockt": false
-            }
+            },
+            "laune": 3,
+            "freunde": -2
           }
         }
       ],
@@ -2060,14 +2058,13 @@
           "art": "sparen",
           "hinweis": "Kostet nichts und hält fit (Gesundheit +).",
           "eff": {
-            "gesundheit": 5,
             "laufend": {
               "id": "fahrrad",
               "name": "Fahrrad",
               "betrag": 0,
-              "monate": 12,
-              "gesundheit": 0.5
-            }
+              "monate": 12
+            },
+            "laune": 1
           }
         }
       ]
@@ -2108,8 +2105,7 @@
           "art": "ausgeben",
           "hinweis": "Erholung (Laune +10, Gesundheit +5).",
           "eff": {
-            "laune": 10,
-            "gesundheit": 5
+            "laune": 10
           }
         }
       ]
@@ -2226,7 +2222,6 @@
               "name": "Nachhilfe (6 h/Woche)",
               "betrag": 360,
               "laune": -1,
-              "gesundheit": -1.5,
               "schule": -1.5,
               "job": true
             },
@@ -2262,7 +2257,6 @@
               "name": "Nachhilfe (8 h/Woche)",
               "betrag": 480,
               "laune": -1.5,
-              "gesundheit": -2.5,
               "schule": -2,
               "job": true
             }
@@ -2287,8 +2281,7 @@
               "betrag": 120,
               "laune": -0.5,
               "job": true
-            },
-            "gesundheit": 5
+            }
           }
         }
       ]
@@ -2661,9 +2654,7 @@
               {
                 "p": 0.6,
                 "text": "Nach 2 Monaten gehst du nicht mehr hin. Zahlen musst du trotzdem.",
-                "eff": {
-                  "gesundheit": 3
-                }
+                "eff": {}
               },
               {
                 "p": 0.4,
@@ -2673,8 +2664,7 @@
                     "id": "training",
                     "name": "Training",
                     "betrag": 0,
-                    "monate": 12,
-                    "gesundheit": 1
+                    "monate": 12
                   }
                 }
               }
@@ -2690,8 +2680,7 @@
               "id": "joggen",
               "name": "Joggen",
               "betrag": 0,
-              "monate": 12,
-              "gesundheit": 0.8
+              "monate": 12
             }
           }
         }
@@ -2717,20 +2706,18 @@
           "text": "Durchziehen",
           "art": "arbeiten",
           "hinweis": "Gesundheit −20. Wer nie Pause macht, wird krank.",
-          "eff": {
-            "gesundheit": -20
-          }
+          "eff": {}
         },
         {
           "text": "Einen Monat Pause vom Job",
           "art": "vernunft",
           "hinweis": "Ein Monat ohne Jobgeld, dafür Gesundheit +15.",
           "eff": {
-            "jobPause": 1,
-            "gesundheit": 15
+            "jobPause": 1
           }
         }
-      ]
+      ],
+      "aus": true
     },
     {
       "id": "T21",
@@ -2829,7 +2816,6 @@
           "hinweis": "Kostenlos: Laune +8, Gesundheit +5.",
           "eff": {
             "laune": 8,
-            "gesundheit": 5,
             "freunde": 2
           }
         }
@@ -2837,27 +2823,27 @@
     },
     {
       "id": "X02",
-      "typ": "Gesundheit",
+      "typ": "Pech",
       "emoji": "🤒",
       "titel": "Ab ins Bett!",
-      "system": "gesundheit",
-      "pause": 4,
-      "text": "Hatschi! 🤒 Zu wenig Schlaf, zu viel Stress. Dein Körper zieht die Notbremse.",
+      "pause": 24,
+      "text": "Hatschi! 🤒 Die Grippe hat dich erwischt. Eine Woche Bett statt Freunde treffen.",
       "antworten": [
         {
           "text": "Auskurieren 🛌",
           "art": "vernunft",
-          "hinweis": "Einen Monat kein Jobgeld. Pausen sind billiger als richtig krank werden.",
+          "hinweis": "Pech gehabt, das passiert jedem mal. Wer einen Job hat, bekommt diesen Monat kein Jobgeld.",
           "eff": {
             "jobPause": 1,
-            "gesundheit": 25,
             "laune": -3,
             "flag": {
               "warKrank": true
             }
           }
         }
-      ]
+      ],
+      "abMonat": 10,
+      "gewicht": 0.4
     },
     {
       "id": "N01",
@@ -3019,8 +3005,7 @@
               "name": "Bäcker jeden Tag",
               "betrag": -15,
               "monate": 6,
-              "laune": 0.5,
-              "gesundheit": -0.5
+              "laune": 0.5
             }
           }
         },
@@ -3043,7 +3028,7 @@
           "art": "sparen",
           "hinweis": "Kostet nichts.",
           "eff": {
-            "gesundheit": 2
+            "laune": -1
           }
         }
       ]
@@ -3970,8 +3955,7 @@
           "art": "vernunft",
           "eff": {
             "freunde": 10,
-            "laune": 2,
-            "gesundheit": 3
+            "laune": 2
           }
         }
       ]
