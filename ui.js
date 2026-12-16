@@ -4,7 +4,25 @@
   const $ = (id) => document.getElementById(id);
   const SPEICHER = 'missionMillion.stand', OPT = 'missionMillion.optionen', BESTEN = 'missionMillion.besten';
   let s = null, phase = null, auszug = null, auswahl = -1, figurWahl = 'lena', busy = false;
-  let opt = Object.assign({ hinweise: true, ton: true }, JSON.parse(localStorage.getItem(OPT) || '{}'));
+  let opt = Object.assign({ hinweise: true, ton: true, musik: true }, JSON.parse(localStorage.getItem(OPT) || '{}'));
+
+  // Hintergrundmusik (Suno, Manu 16.12.): zwei Songs im Wechsel, leise. Startet erst nach einem Antippen (Handy-Regel).
+  const musik = (() => {
+    const LIEDER = ['musik/song1.mp3', 'musik/song2.mp3'], LAUT = 0.35;
+    let a = null, nr = Math.floor(Math.random() * LIEDER.length), an = false;
+    function spiele() {
+      if (!a) { a = new Audio(); a.preload = 'auto'; a.addEventListener('ended', () => { nr = (nr + 1) % LIEDER.length; a.src = LIEDER[nr]; a.play().catch(() => {}); }); }
+      if (!a.src) a.src = LIEDER[nr];
+      a.volume = LAUT; a.play().catch(() => {});
+    }
+    return {
+      start() { an = true; if (opt.musik) spiele(); },
+      stopp() { if (a) a.pause(); },
+      umschalten() { if (opt.musik && an) spiele(); else if (a) a.pause(); },
+      sichtbar(v) { if (!a || !opt.musik || !an) return; if (v) a.play().catch(() => {}); else a.pause(); }
+    };
+  })();
+  document.addEventListener('visibilitychange', () => musik.sichtbar(!document.hidden));
   let alt = null; // letzte Balkenwerte, für Aufblinken
 
   const TYPNAME = { Alltag: 'Alltag', Kette: 'Entscheidung', Bonus: 'Geldsegen 🎁', Falle: 'Achtung, Falle!', Abzocke: 'Vorsicht, Abzocke!', Pech: 'Pech gehabt', 'Side-Hustle': 'Geld verdienen', Wissen: 'Wusstest du?', Gesundheit: 'Gesundheit', Laune: 'Laune', Ehrlichkeit: 'Ehrlich?' };
@@ -462,7 +480,8 @@
     oeffne('figurGross'); ton('tipp');
   };
   $('avatarBtn').onclick = figurGross; $('figurBox').onclick = figurGross;
-  $('zahnradBtn').onclick = () => { $('optHinweise').checked = opt.hinweise; $('optTon').checked = opt.ton; oeffne('einstellungen'); };
+  $('zahnradBtn').onclick = () => { $('optHinweise').checked = opt.hinweise; $('optTon').checked = opt.ton; $('optMusik').checked = opt.musik; oeffne('einstellungen'); };
+  $('optMusik').onchange = (e) => { opt.musik = e.target.checked; localStorage.setItem(OPT, JSON.stringify(opt)); musik.umschalten(); };
   $('optHinweise').onchange = (e) => { opt.hinweise = e.target.checked; localStorage.setItem(OPT, JSON.stringify(opt)); if (phase === 'karte') { auswahl = -1; karte(); } };
   $('optTon').onchange = (e) => { opt.ton = e.target.checked; localStorage.setItem(OPT, JSON.stringify(opt)); };
   $('lebenslaufBtn').onclick = lebenslauf;
@@ -486,11 +505,12 @@
   });
   $('losBtn').onclick = () => {
     const name = ($('nameEingabe').value || '').trim() || (figurWahl === 'lena' ? 'Lena' : 'Ben');
-    s = MM.neuesSpiel({ name, figur: figurWahl }); alt = null; phase = null;
+    s = MM.neuesSpiel({ name, figur: figurWahl }); alt = null; phase = null; musik.start();
     zeige('spiel'); kopf(); ton('ok');
     traumWaehlen(() => naechsterMonat().then(() => setTimeout(() => { if (!s.wunsch) wunschWaehlen(false); }, 300)));
   };
   $('weiterBtn').onclick = () => {
+    musik.start();
     const g = laden(); s = nachruesten(g.s); phase = g.phase; auszug = g.auszug; auswahl = g.auswahl != null ? g.auswahl : -1; alt = null;
     zeige('spiel'); kopf();
     if (!s.traum && MM.alter(s) < 18) setTimeout(() => traumWaehlen(null), 400);
