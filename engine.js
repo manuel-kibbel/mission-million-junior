@@ -402,12 +402,34 @@
   E.dingDazu = function (s, d) {
     s.zimmer = s.zimmer || [];
     if (s.zimmer.some((x) => x.id === d.id)) return false;
-    s.zimmer.push({ id: d.id, emoji: d.emoji, name: d.name, monat: s.monat });
+    s.zimmer.push({ id: d.id, emoji: d.emoji, name: d.name, monat: s.monat, preis: d.preis || 0 });
+    s.gehabt = s.gehabt || []; if (!s.gehabt.includes(d.id)) s.gehabt.push(d.id); // verkaufte Dinge kommen nicht wieder auf die Wunschliste
     if (s.akt) (s.akt.neueDinge = s.akt.neueDinge || []).push(d.id);
     return true;
   };
+  // Zimmer mit begrenztem Platz (Manu, 16.12.): Ist es voll, gibt es keine neuen Wünsche. Man entscheidet selbst, was auf den Flohmarkt kommt.
+  const BEHALTEN = ['hamster', 'andenken', 'fahrtfoto', 'fuehrerschein']; // Tiere und Erinnerungen verkauft man nicht
+  E.zimmerPlatz = () => R().zimmerPlatz || 12;
+  E.zimmerVoll = (s) => (s.zimmer || []).length >= E.zimmerPlatz();
+  E.verkaufbar = (d) => !BEHALTEN.includes(d.id);
+  E.flohmarktPreis = (d) => Math.max(1, Math.round((d.preis || 5) * (R().flohmarktAnteil || 0.2)));
+  // Wofür man zu alt ist: Wunsch-Dinge nach ihrem Wunschalter, Karten-Dinge nach 2 Jahren
+  E.zuAlt = function (s, d) {
+    if (!E.verkaufbar(d) || ['handy', 'konsole', 'roller', 'laptop', 'gitarre'].includes(d.id)) return false;
+    const kauf = E.alter({ monat: d.monat || 0 }), w = (E.daten.wuensche || []).find((x) => x.id === d.id);
+    return Math.max(kauf + 2, w ? w.alter[1] : 0) < E.alter(s);
+  };
+  E.verkaufen = function (s, id) {
+    const d = (s.zimmer || []).find((x) => x.id === id);
+    if (!d || !E.verkaufbar(d)) return 0;
+    const geld = E.flohmarktPreis(d);
+    s.zimmer = s.zimmer.filter((x) => x !== d);
+    s.tasche = rund(s.tasche + geld); if (s.akt) buche(s.akt, 'rein', geld, 'Flohmarkt: ' + d.name);
+    s.statistik.verkauft = (s.statistik.verkauft || 0) + 1;
+    return geld;
+  };
   E.wunschOptionen = function (s, n) {
-    const a = E.alter(s), hat = new Set((s.zimmer || []).map((d) => d.id));
+    const a = E.alter(s), hat = new Set([...(s.zimmer || []).map((d) => d.id), ...(s.gehabt || [])]);
     const L = (E.daten.wuensche || []).filter((w) => a >= w.alter[0] && a <= w.alter[1] && !hat.has(w.id));
     L.sort((x, y) => x.preis - y.preis);
     if (L.length <= (n || 4)) return L;
@@ -417,7 +439,7 @@
     return [...new Set(out)];
   };
   E.wunschSetzen = function (s, id) { const w = (E.daten.wuensche || []).find((x) => x.id === id); s.wunsch = w ? Object.assign({}, w) : null; };
-  E.wunschBereit = (s) => !!(s.wunsch && E.geldDa(s) + 0.001 >= s.wunsch.preis);
+  E.wunschBereit = (s) => !!(s.wunsch && !E.zimmerVoll(s) && E.geldDa(s) + 0.001 >= s.wunsch.preis);
   E.wunschKaufen = function (s) {
     if (!E.wunschBereit(s)) return false;
     const w = s.wunsch; let rest = w.preis;

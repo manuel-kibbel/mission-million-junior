@@ -107,6 +107,7 @@
   }
   function wunschLeiste() {
     const L = $('wunschLeiste'), w = s.wunsch;
+    if (MM.zimmerVoll(s)) { L.innerHTML = '<span class="wl-ziel">🧹</span><span class="wl-text"><b>Zimmer voll!</b> Tipp hier und verkauf alte Sachen.</span><span class="wl-zahl">' + s.zimmer.length + ' / ' + MM.zimmerPlatz() + '</span>'; L.classList.remove('bereit'); return; }
     if (!w) { L.innerHTML = '<span class="wl-ziel">🎯</span><span class="wl-text">Wünsch dir was! Tipp hier.</span>'; L.classList.remove('bereit'); return; }
     const da = MM.geldDa(s), p = Math.min(1, da / w.preis);
     L.classList.toggle('bereit', MM.wunschBereit(s));
@@ -175,6 +176,7 @@
       const alter = MM.alter(s), tgAlt = MM.daten.regeln.taschengeld[String(Math.min(alter - 1, 17))], tg = MM.taschengeld(s);
       $('partyInhalt').innerHTML = `<div class="partyKopf">🎂</div><h2>Happy Birthday!</h2><p>Du bist jetzt <b>${alter}</b>!</p>
         ${tg > tgAlt ? `<p class="mehr">💶 Mehr Taschengeld: <s>${fmt(tgAlt)}</s> <b>${fmt(tg)}</b></p>` : `<p class="klein">Taschengeld bleibt bei ${fmt(tg)}.</p>`}
+        ${(s.zimmer || []).some((d) => MM.zuAlt(s, d)) ? `<p class="mehr">🧹 Dafür bist du eigentlich zu groß: ${s.zimmer.filter((d) => MM.zuAlt(s, d)).map((d) => d.emoji).join(' ')}<br><small>Verkauf es auf dem Flohmarkt, dann hast du Platz und Geld!</small></p>` : ''}
         <p class="klein">Mit dem neuen Alter kommen neue Wünsche und neue Versuchungen.</p>
         <button class="btn gold gross" id="partyOk">Weiter ▶</button>`;
       oeffne('party'); konfetti(['🎂', '🎈', '🎉', '🎁', '✨']); ton('kauf');
@@ -334,13 +336,16 @@
     geldwahl();
   }
   function wunschWaehlen(nachKauf) {
+    if (MM.zimmerVoll(s)) return flohmarkt(() => wunschWaehlen(nachKauf));
     const L = MM.wunschOptionen(s, 4), tg = Math.max(5, MM.taschengeld(s)), da = MM.geldDa(s);
     const monate = (p) => { const m = Math.ceil(Math.max(0, p - da) / (tg * 0.7)); return m <= 0 ? 'sofort kaufbar!' : m === 1 ? 'ca. 1 Monat sparen' : 'ca. ' + m + ' Monate sparen'; };
     $('wunschInhalt').innerHTML = `<h2>${nachKauf ? '✨ Neuer Wunsch?' : '🎯 Was wünschst du dir?'}</h2>
       <p class="klein" style="text-align:left">Spar darauf! Wenn genug in der Spardose ist, kannst du es kaufen. Es steht dann in deinem Zimmer.</p>
       <div class="wunschgitter">${L.map((w) => `<button class="wunschkarte${s.wunsch && s.wunsch.id === w.id ? ' aktiv' : ''}" data-id="${w.id}"><span class="we">${w.emoji}</span><b>${esc(w.name)}</b><span class="wp">${fmt(w.preis)}</span><small>${monate(w.preis)}</small></button>`).join('')}</div>
       ${L.length ? '' : '<div class="leer">Gerade keine neuen Wünsche. Du hast schon alles! 😎</div>'}
-      <button class="btn zweit" id="keinWunsch">${s.wunsch ? 'Wunsch behalten' : 'Erst mal keinen Wunsch'}</button>`;
+      <button class="btn zweit" id="keinWunsch">${s.wunsch ? 'Wunsch behalten' : 'Erst mal keinen Wunsch'}</button>
+      ${(s.zimmer || []).length ? `<button class="btn zweit" id="zumFloh">🧹 Zimmer ausmisten (${s.zimmer.length} / ${MM.zimmerPlatz()})</button>` : ''}`;
+    if ($('zumFloh')) $('zumFloh').onclick = () => flohmarkt(null);
     $('wunschInhalt').querySelectorAll('.wunschkarte').forEach((b) => b.onclick = () => { MM.wunschSetzen(s, b.dataset.id); ton('ok'); $('wunschWahl').classList.add('hidden'); kopf(); speichern(); if (phase === 'geld') geldwahl(); });
     $('keinWunsch').onclick = () => $('wunschWahl').classList.add('hidden');
     oeffne('wunschWahl');
@@ -356,7 +361,23 @@
     });
     oeffne('wunschWahl');
   }
-  $('wunschLeiste').onclick = () => { if (!s) return; if (MM.wunschBereit(s) && phase === 'geld') wunschKaufen(); else wunschWaehlen(false); };
+  // Flohmarkt: selbst entscheiden, was aus dem Zimmer rausfliegt
+  function flohmarkt(weiter) {
+    const Z = s.zimmer || [], voll = MM.zimmerVoll(s);
+    $('wunschInhalt').innerHTML = `<h2>🧹 Zimmer ausmisten</h2>
+      <p class="klein" style="text-align:left">${voll ? '<b>Dein Zimmer ist voll!</b> Neue Wünsche gehen erst, wenn wieder Platz ist. ' : ''}Tipp an, was auf den Flohmarkt soll. Du bekommst ein bisschen Geld dafür. Platz: <b>${Z.length} / ${MM.zimmerPlatz()}</b></p>
+      <div class="flohgitter">${Z.map((d) => `<button class="flohding${MM.zuAlt(s, d) ? ' zualt' : ''}" data-id="${d.id}" ${MM.verkaufbar(d) ? '' : 'disabled'}><span>${d.emoji}</span><b>${esc(d.name)}</b><small>${MM.verkaufbar(d) ? (MM.zuAlt(s, d) ? '👶 zu klein für dich · ' : '') + '+' + fmt(MM.flohmarktPreis(d)) : '💛 behalten'}</small></button>`).join('') || '<div class="leer">Dein Zimmer ist leer.</div>'}</div>
+      <button class="btn zweit" id="flohFertig">${voll ? 'Später' : 'Fertig'}</button>`;
+    $('wunschInhalt').querySelectorAll('.flohding:not([disabled])').forEach((b) => b.onclick = () => {
+      const d = (s.zimmer || []).find((x) => x.id === b.dataset.id), g = MM.verkaufen(s, b.dataset.id);
+      if (!g) return;
+      ton('muenze'); schwebe('+' + fmt(g) + ' Flohmarkt', 'plus'); blase('🏷️ ' + d.emoji + ' ' + d.name + ' verkauft: +' + fmt(g), 'info');
+      kopf(); speichern(); if (phase === 'geld') geldwahl(); flohmarkt(weiter);
+    });
+    $('flohFertig').onclick = () => { $('wunschWahl').classList.add('hidden'); if (weiter && !MM.zimmerVoll(s)) weiter(); };
+    oeffne('wunschWahl');
+  }
+  $('wunschLeiste').onclick = () => { if (!s) return; if (MM.zimmerVoll(s)) flohmarkt(() => wunschWaehlen(false)); else if (MM.wunschBereit(s) && phase === 'geld') wunschKaufen(); else wunschWaehlen(false); };
 
   // ---------- Ende ----------
   function ende() {

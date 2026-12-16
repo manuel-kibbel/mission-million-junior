@@ -343,7 +343,9 @@
       }
     ],
     "sterneLaune": 50,
-    "sterneFreunde": 5
+    "sterneFreunde": 5,
+    "flohmarktAnteil": 0.2,
+    "zimmerPlatz": 12
   },
   "karten": [
     {
@@ -1427,7 +1429,7 @@
     },
     {
       "id": "S20",
-      "typ": "Gesundheit",
+      "typ": "Alltag",
       "emoji": "😴",
       "titel": "Zu lange gezockt",
       "text": "Noch eine Runde … noch eine … Es ist Mitternacht. Morgen ist Schule. Du siehst aus wie ein Zombie. 🧟",
@@ -2688,7 +2690,7 @@
     },
     {
       "id": "T20",
-      "typ": "Gesundheit",
+      "typ": "Alltag",
       "emoji": "🥱",
       "titel": "Völlig erschöpft",
       "text": "Prüfungsphase, Job und Party: Du bist völlig erschöpft.",
@@ -3963,6 +3965,16 @@
   ],
   "wuensche": [
     {
+      "id": "seifenblasen",
+      "emoji": "🫧",
+      "name": "Seifenblasen-Maschine",
+      "preis": 12,
+      "alter": [
+        8,
+        9
+      ]
+    },
+    {
       "id": "fussball",
       "emoji": "⚽",
       "name": "Neuer Fußball",
@@ -3993,6 +4005,16 @@
       ]
     },
     {
+      "id": "detektiv",
+      "emoji": "🔦",
+      "name": "Detektiv-Set",
+      "preis": 22,
+      "alter": [
+        8,
+        10
+      ]
+    },
+    {
       "id": "drachen",
       "emoji": "🪁",
       "name": "Lenkdrachen",
@@ -4000,6 +4022,16 @@
       "alter": [
         8,
         11
+      ]
+    },
+    {
+      "id": "brettspiel",
+      "emoji": "🎲",
+      "name": "Brettspiel",
+      "preis": 25,
+      "alter": [
+        8,
+        12
       ]
     },
     {
@@ -4013,6 +4045,16 @@
       ]
     },
     {
+      "id": "inliner",
+      "emoji": "🛼",
+      "name": "Inliner",
+      "preis": 55,
+      "alter": [
+        8,
+        12
+      ]
+    },
+    {
       "id": "tretroller",
       "emoji": "🛴",
       "name": "Tretroller",
@@ -4020,6 +4062,16 @@
       "alter": [
         8,
         11
+      ]
+    },
+    {
+      "id": "puppenhaus",
+      "emoji": "🏠",
+      "name": "Spielhaus mit Figuren",
+      "preis": 65,
+      "alter": [
+        8,
+        10
       ]
     },
     {
@@ -4043,6 +4095,66 @@
       ]
     },
     {
+      "id": "puzzle3d",
+      "emoji": "🧩",
+      "name": "3D-Puzzle",
+      "preis": 20,
+      "alter": [
+        9,
+        12
+      ]
+    },
+    {
+      "id": "karaoke",
+      "emoji": "🎤",
+      "name": "Karaoke-Mikro",
+      "preis": 30,
+      "alter": [
+        9,
+        13
+      ]
+    },
+    {
+      "id": "sammelbox",
+      "emoji": "🃏",
+      "name": "Sammelkarten-Box",
+      "preis": 30,
+      "alter": [
+        9,
+        12
+      ]
+    },
+    {
+      "id": "experiment",
+      "emoji": "🧪",
+      "name": "Experimentierkasten",
+      "preis": 35,
+      "alter": [
+        9,
+        12
+      ]
+    },
+    {
+      "id": "buchreihe",
+      "emoji": "📚",
+      "name": "Ganze Buchreihe",
+      "preis": 45,
+      "alter": [
+        10,
+        13
+      ]
+    },
+    {
+      "id": "basketball",
+      "emoji": "🏀",
+      "name": "Basketballkorb",
+      "preis": 50,
+      "alter": [
+        10,
+        14
+      ]
+    },
+    {
       "id": "aquarium",
       "emoji": "🐠",
       "name": "Aquarium",
@@ -4063,6 +4175,16 @@
       ]
     },
     {
+      "id": "led",
+      "emoji": "💡",
+      "name": "LED-Leiste fürs Zimmer",
+      "preis": 25,
+      "alter": [
+        11,
+        16
+      ]
+    },
+    {
       "id": "kopfhoerer",
       "emoji": "🎧",
       "name": "Kopfhörer",
@@ -4070,6 +4192,16 @@
       "alter": [
         11,
         14
+      ]
+    },
+    {
+      "id": "dart",
+      "emoji": "🎯",
+      "name": "Dartscheibe",
+      "preis": 40,
+      "alter": [
+        11,
+        15
       ]
     },
     {
@@ -4093,6 +4225,46 @@
       ]
     },
     {
+      "id": "gitarre",
+      "emoji": "🎸",
+      "name": "Gitarre",
+      "preis": 150,
+      "alter": [
+        11,
+        16
+      ]
+    },
+    {
+      "id": "cap",
+      "emoji": "🧢",
+      "name": "Coole Cap",
+      "preis": 25,
+      "alter": [
+        12,
+        16
+      ]
+    },
+    {
+      "id": "controller",
+      "emoji": "🕹️",
+      "name": "Zweiter Controller",
+      "preis": 60,
+      "alter": [
+        12,
+        17
+      ]
+    },
+    {
+      "id": "rucksack",
+      "emoji": "🎒",
+      "name": "Marken-Rucksack",
+      "preis": 60,
+      "alter": [
+        12,
+        17
+      ]
+    },
+    {
       "id": "longboard",
       "emoji": "🛹",
       "name": "Longboard",
@@ -4103,13 +4275,43 @@
       ]
     },
     {
-      "id": "gitarre",
-      "emoji": "🎸",
-      "name": "Gitarre",
+      "id": "keyboard",
+      "emoji": "🎹",
+      "name": "Keyboard",
+      "preis": 200,
+      "alter": [
+        12,
+        17
+      ]
+    },
+    {
+      "id": "sneakerw",
+      "emoji": "👟",
+      "name": "Limitierte Sneaker",
       "preis": 150,
       "alter": [
-        11,
-        16
+        13,
+        17
+      ]
+    },
+    {
+      "id": "konsole",
+      "emoji": "🎮",
+      "name": "Spielkonsole",
+      "preis": 450,
+      "alter": [
+        13,
+        17
+      ]
+    },
+    {
+      "id": "hanteln",
+      "emoji": "🏋️",
+      "name": "Hanteln",
+      "preis": 60,
+      "alter": [
+        14,
+        17
       ]
     },
     {
@@ -4127,6 +4329,16 @@
       "emoji": "⌚",
       "name": "Smartwatch",
       "preis": 200,
+      "alter": [
+        14,
+        17
+      ]
+    },
+    {
+      "id": "monitor",
+      "emoji": "🖥️",
+      "name": "Gaming-Monitor",
+      "preis": 250,
       "alter": [
         14,
         17
@@ -4153,22 +4365,22 @@
       ]
     },
     {
-      "id": "konsole",
-      "emoji": "🎮",
-      "name": "Spielkonsole",
-      "preis": 450,
+      "id": "ebike",
+      "emoji": "🚴",
+      "name": "Rennrad",
+      "preis": 400,
       "alter": [
-        13,
+        15,
         17
       ]
     },
     {
-      "id": "urlaub",
-      "emoji": "🏝️",
-      "name": "Urlaub mit Freunden",
-      "preis": 600,
+      "id": "handyneu",
+      "emoji": "📱",
+      "name": "Neues Handy",
+      "preis": 500,
       "alter": [
-        16,
+        15,
         17
       ]
     },
@@ -4179,6 +4391,16 @@
       "preis": 700,
       "alter": [
         15,
+        17
+      ]
+    },
+    {
+      "id": "urlaub",
+      "emoji": "🏝️",
+      "name": "Urlaub mit Freunden",
+      "preis": 600,
+      "alter": [
+        16,
         17
       ]
     },

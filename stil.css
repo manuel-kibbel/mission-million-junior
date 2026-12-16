@@ -281,3 +281,10 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; }
 .sterne { text-align: center; font-size: 44px; letter-spacing: 6px; margin: 4px 0 2px; }
 .sterne .aus { filter: grayscale(1) brightness(.4); }
 .sternliste { list-style: none; padding: 0; margin: 0 0 8px; text-align: center; font-size: 14px; }
+
+/* v1.4 Flohmarkt */
+.flohgitter { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 12px; }
+.flohding { background: var(--karte2); border: 2px solid transparent; border-radius: 14px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.flohding span { font-size: 30px; } .flohding b { font-size: 12px; text-align: center; line-height: 1.15; } .flohding small { font-size: 11px; color: var(--gold); font-weight: 700; }
+.flohding.zualt { border-color: #ff9f43; } .flohding[disabled] { opacity: .55; } .flohding[disabled] small { color: var(--grau); }
+.flohding:active { transform: scale(.95); }
