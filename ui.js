@@ -503,11 +503,21 @@
     figurWahl = b.dataset.figur; document.querySelectorAll('.figurwahl').forEach((x) => x.classList.toggle('aktiv', x === b)); ton('tipp');
     if (!$('nameEingabe').value || ['Lena', 'Ben'].includes($('nameEingabe').value)) $('nameEingabe').value = figurWahl === 'lena' ? 'Lena' : 'Ben';
   });
+  // Intro-Video (Ben und Lena erklären die Regeln) vor jedem neuen Leben, mit „Video überspringen“
+  function introZeigen(weiter) {
+    const box = $('intro'), v = $('introVideo'); let fertig = false;
+    const ende = () => { if (fertig) return; fertig = true; v.pause(); v.removeAttribute('src'); v.load(); box.classList.add('hidden'); weiter(); };
+    v.onended = ende; v.onerror = ende; $('introSkip').onclick = ende;
+    v.src = 'intro/intro.mp4'; box.classList.remove('hidden');
+    v.play().catch(() => { v.muted = true; v.play().catch(ende); }); // ohne Tipp-Freigabe stumm, sonst überspringen
+  }
   $('losBtn').onclick = () => {
     const name = ($('nameEingabe').value || '').trim() || (figurWahl === 'lena' ? 'Lena' : 'Ben');
-    s = MM.neuesSpiel({ name, figur: figurWahl }); alt = null; phase = null; musik.start();
-    zeige('spiel'); kopf(); ton('ok');
-    traumWaehlen(() => naechsterMonat().then(() => setTimeout(() => { if (!s.wunsch) wunschWaehlen(false); }, 300)));
+    introZeigen(() => {
+      s = MM.neuesSpiel({ name, figur: figurWahl }); alt = null; phase = null; musik.start();
+      zeige('spiel'); kopf(); ton('ok');
+      traumWaehlen(() => naechsterMonat().then(() => setTimeout(() => { if (!s.wunsch) wunschWaehlen(false); }, 300)));
+    });
   };
   $('weiterBtn').onclick = () => {
     musik.start();
