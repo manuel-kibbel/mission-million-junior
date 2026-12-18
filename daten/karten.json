@@ -90,7 +90,7 @@
           "id": "schleim",
           "emoji": "🧪",
           "name": "Glibber-Schleim",
-          "preis": 5,
+          "preis": 6,
           "laune": 5,
           "freunde": 0
         },
@@ -100,15 +100,15 @@
           "name": "Eis mit Freund",
           "preis": 4,
           "laune": 2,
-          "freunde": 5
+          "freunde": 4
         },
         {
           "id": "einladen",
           "emoji": "🎈",
           "name": "Freunde einladen",
-          "preis": 6,
-          "laune": 3,
-          "freunde": 8
+          "preis": 9,
+          "laune": 4,
+          "freunde": 10
         }
       ],
       "10": [
@@ -124,7 +124,7 @@
           "id": "sammelkarten",
           "emoji": "🃏",
           "name": "Sammelkarten",
-          "preis": 3,
+          "preis": 4,
           "laune": 3,
           "freunde": 0
         },
@@ -140,25 +140,25 @@
           "id": "fidget",
           "emoji": "🪀",
           "name": "Fidget-Spielzeug",
-          "preis": 6,
+          "preis": 7,
           "laune": 5,
           "freunde": 0
+        },
+        {
+          "id": "pommes",
+          "emoji": "🍟",
+          "name": "Pommes mit Freund",
+          "preis": 5,
+          "laune": 2,
+          "freunde": 4
         },
         {
           "id": "freibad",
           "emoji": "🏊",
           "name": "Freibad mit Freunden",
-          "preis": 5,
-          "laune": 3,
-          "freunde": 6
-        },
-        {
-          "id": "pommes",
-          "emoji": "🍟",
-          "name": "Pommes mit Freunden",
-          "preis": 6,
-          "laune": 3,
-          "freunde": 7
+          "preis": 9,
+          "laune": 4,
+          "freunde": 9
         }
       ],
       "12": [
@@ -174,7 +174,7 @@
           "id": "bubbletea",
           "emoji": "🥤",
           "name": "Bubble Tea",
-          "preis": 5,
+          "preis": 6,
           "laune": 4,
           "freunde": 0
         },
@@ -182,7 +182,7 @@
           "id": "glitzer",
           "emoji": "💅",
           "name": "Glitzer & Gel",
-          "preis": 5,
+          "preis": 6,
           "laune": 4,
           "freunde": 0
         },
@@ -190,7 +190,7 @@
           "id": "skin",
           "emoji": "🎮",
           "name": "Skin im Spiel",
-          "preis": 8,
+          "preis": 10,
           "laune": 6,
           "freunde": 0
         },
@@ -199,16 +199,16 @@
           "emoji": "🍕",
           "name": "Pizza teilen",
           "preis": 8,
-          "laune": 4,
-          "freunde": 8
+          "laune": 3,
+          "freunde": 5
         },
         {
           "id": "kino",
           "emoji": "🎬",
           "name": "Kino mit Freunden",
-          "preis": 10,
-          "laune": 5,
-          "freunde": 10
+          "preis": 14,
+          "laune": 6,
+          "freunde": 12
         }
       ],
       "14": [
@@ -224,7 +224,7 @@
           "id": "burger",
           "emoji": "🍔",
           "name": "Burger",
-          "preis": 7,
+          "preis": 8,
           "laune": 5,
           "freunde": 0
         },
@@ -232,7 +232,7 @@
           "id": "zubehoer",
           "emoji": "🎧",
           "name": "Handy-Zubehör",
-          "preis": 10,
+          "preis": 12,
           "laune": 6,
           "freunde": 0
         },
@@ -240,8 +240,8 @@
           "id": "tshirt",
           "emoji": "👕",
           "name": "T-Shirt",
-          "preis": 15,
-          "laune": 8,
+          "preis": 20,
+          "laune": 9,
           "freunde": 0
         },
         {
@@ -249,16 +249,16 @@
           "emoji": "🎳",
           "name": "Bowling",
           "preis": 12,
-          "laune": 6,
-          "freunde": 10
+          "laune": 4,
+          "freunde": 7
         },
         {
           "id": "kinopop",
           "emoji": "🍿",
           "name": "Kino + Popcorn",
-          "preis": 15,
+          "preis": 18,
           "laune": 7,
-          "freunde": 12
+          "freunde": 13
         }
       ],
       "16": [
@@ -266,7 +266,7 @@
           "id": "energy",
           "emoji": "⚡",
           "name": "Energy-Drink",
-          "preis": 2,
+          "preis": 3,
           "laune": 2,
           "freunde": 0
         },
@@ -274,7 +274,7 @@
           "id": "doener",
           "emoji": "🥙",
           "name": "Döner",
-          "preis": 7,
+          "preis": 8,
           "laune": 5,
           "freunde": 0
         },
@@ -282,16 +282,16 @@
           "id": "spielsale",
           "emoji": "🎮",
           "name": "Spiel im Sale",
-          "preis": 20,
-          "laune": 10,
+          "preis": 25,
+          "laune": 11,
           "freunde": 0
         },
         {
           "id": "klamotten",
           "emoji": "👟",
           "name": "Klamotten",
-          "preis": 30,
-          "laune": 14,
+          "preis": 40,
+          "laune": 16,
           "freunde": 0
         },
         {
@@ -299,16 +299,16 @@
           "emoji": "🎉",
           "name": "Party-Eintritt",
           "preis": 15,
-          "laune": 8,
-          "freunde": 12
+          "laune": 5,
+          "freunde": 9
         },
         {
           "id": "essen",
           "emoji": "🍽️",
           "name": "Essen gehen",
-          "preis": 20,
+          "preis": 25,
           "laune": 9,
-          "freunde": 14
+          "freunde": 15
         }
       ]
     },
@@ -345,7 +345,9 @@
     "sterneLaune": 50,
     "sterneFreunde": 5,
     "flohmarktAnteil": 0.2,
-    "zimmerPlatz": 12
+    "zimmerPlatz": 12,
+    "wunschLauneMonate": 8,
+    "wunschLauneMin": 5
   },
   "karten": [
     {
@@ -3943,21 +3945,29 @@
       "antworten": [
         {
           "text": "Leute einladen (5 € Snacks)",
-          "hinweis": "Einfach mal wieder einladen wirkt Wunder.",
+          "hinweis": "Wirkt sofort: Alle kommen, ihr habt Spaß.",
           "art": "genuss",
           "eff": {
             "geld": -5,
-            "freunde": 15,
-            "laune": 4
+            "freunde": 20,
+            "laune": 5
           }
         },
         {
           "text": "Im Verein reinschnuppern",
-          "hinweis": "Kostet nichts, neue Leute!",
+          "hinweis": "Kostet nichts, braucht aber Zeit. Neue Freunde findet man nicht an einem Tag.",
           "art": "vernunft",
           "eff": {
-            "freunde": 10,
-            "laune": 2
+            "freunde": 5,
+            "laune": -1,
+            "spaeter": {
+              "in": 2,
+              "text": "⚽ Im Verein hast du jetzt richtig Anschluss gefunden!",
+              "eff": {
+                "freunde": 12,
+                "laune": 3
+              }
+            }
           }
         }
       ]

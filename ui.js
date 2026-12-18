@@ -69,11 +69,13 @@
     $('barVerm').classList.toggle('rot', v < 0);
     $('bLaune').textContent = Math.round(s.laune); $('barLaune').style.width = s.laune + '%'; $('barLaune').classList.toggle('rot', s.laune < 25);
     const fz = MM.freundeZahl(s);
-    $('bGes').textContent = fz + (fz === 1 ? ' Freund' : ' Freunde'); $('barGes').style.width = (fz * 10) + '%'; $('barGes').classList.toggle('rot', fz <= 2);
+    // Freunde oben als 0–100 wie die Laune (v1.7); die Anzahl Freunde steht im Zimmer
+    const fp = Math.round(s.freunde != null ? s.freunde : 50);
+    $('bGes').textContent = fp; $('barGes').style.width = fp + '%'; $('barGes').classList.toggle('rot', fp < 25);
     // Aufblinken bei Änderung
-    const neu = { v, l: Math.round(s.laune), g: fz };
+    const neu = { v, l: Math.round(s.laune), g: fz, fp };
     if (alt) {
-      blink('bVerm', neu.v - alt.v); blink('bLaune', neu.l - alt.l); blink('bGes', neu.g - alt.g);
+      blink('bVerm', neu.v - alt.v); blink('bLaune', neu.l - alt.l); blink('bGes', neu.fp - alt.fp);
       if (neu.g !== alt.g) freundWechsel(neu.g - alt.g, neu.g);
     }
     alt = neu;
@@ -118,6 +120,8 @@
     $('stimmung').textContent = st.e;
     $('fenster').className = 'fenster ' + w.k; $('fensterWetter').textContent = w.e;
     $('kalM').textContent = MKURZ[m]; $('kalJ').textContent = alter;
+    const fz = MM.freundeZahl(s);
+    $('freundeZimmer').innerHTML = '<span class="fzk">' + (fz ? '🧒'.repeat(fz) : '🫥') + '</span><b>' + fz + (fz === 1 ? ' Freund' : ' Freunde') + '</b>';
     const neu = (s.akt && s.akt.neueDinge) || [];
     $('dinge').innerHTML = (s.zimmer || []).slice(-PLATZ.length).map((d, i) =>
       `<button class="ding${neu.includes(d.id) ? ' neu' : ''}" style="left:${PLATZ[i][0]}%;top:${PLATZ[i][1]}%" data-name="${esc(d.name)}">${d.emoji}</button>`).join('');
@@ -144,8 +148,10 @@
     const el = document.createElement('div'); el.className = 'blase ' + (art || ''); el.textContent = text;
     el.onclick = () => el.remove();
     $('blasen').appendChild(el);
-    while ($('blasen').children.length > 2) $('blasen').firstChild.remove();
-    setTimeout(() => { el.classList.add('weg'); setTimeout(() => el.remove(), 400); }, art === 'wichtig' ? 6500 : 3800);
+    while ($('blasen').children.length > 3) $('blasen').firstChild.remove();
+    // lange genug zum Lesen für Leseanfänger: je Zeichen 0,15 s, mindestens 6 s (wichtig 9 s); antippen schließt sie
+    const ms = Math.max(art === 'wichtig' ? 9000 : 6000, text.length * 150);
+    setTimeout(() => { el.classList.add('weg'); setTimeout(() => el.remove(), 400); }, ms);
   }
   function toast(html) {
     const el = document.createElement('div'); el.className = 'toast'; el.innerHTML = html;
@@ -298,7 +304,7 @@
         const wk = MM.kioskWirkung(s, x), n = wk.mal, zuTeuer = da + 0.001 < x.preis;
         return `<button class="kachel${x.freunde ? ' freundlich' : ''}${zuTeuer ? ' zuteuer' : ''}" data-kiosk="${x.id}" ${zuTeuer ? 'disabled' : ''}>
           ${n ? `<span class="anzahl">${n}×</span>` : ''}<span class="ke">${x.emoji}</span><b>${esc(x.name)}</b>
-          <span class="kp">${fmt(x.preis)}</span><span class="kws">${wirk(wk.laune, '😊')}${wk.freunde >= 0.5 ? `<span class="kw fr">👫${wk.freunde >= 8 ? '▲▲' : '▲'}</span>` : ''}</span></button>`;
+          <span class="kp">${fmt(x.preis)}</span><span class="kws">${wirk(wk.laune, '😊')}${wirk(wk.freunde, '👫')}</span></button>`;
       }).join('')}</div>
       <button class="btn gross sparbtn" id="sparBtn">🐷 ${da >= 0.5 ? 'Rest (' + fmt(da) + ') sparen' : 'Weiter'} und Monat beenden</button>
       <div class="klein">${gekauft ? '✅ Du hast dir diesen Monat schon was gegönnt.' : '🙁 Nichts kaufen kostet diesen Monat Laune −' + minus + '.'}
@@ -317,7 +323,7 @@
     ton('muenze');
     schwebe(r.x.emoji + ' −' + fmt(r.x.preis), 'minus');
     if (r.laune >= 0.5) schwebe('😊 +' + Math.round(r.laune), 'plus', 180);
-    if (r.freunde >= 0.5) schwebe('👫 ▲', 'plus', 360);
+    if (r.freunde >= 0.5) schwebe('👫 +' + Math.round(r.freunde), 'plus', 360);
     if (r.ausDose) blase('🐷 Portemonnaie leer: ' + fmt(r.ausDose) + ' aus der Spardose genommen.' + (w ? ' Dein Wunsch rückt weiter weg!' : ''), 'wichtig');
     else if (warBereit && !MM.wunschBereit(s)) blase('Oh! Jetzt reicht es nicht mehr für ' + w.emoji + ' ' + w.name + '.', 'wichtig');
     kopf(); erfolgeZeigen(); speichern();
@@ -345,12 +351,12 @@
   // ---------- Wunsch ----------
   function wunschKaufen() {
     if (busy) return;
-    const w = s.wunsch;
+    const w = s.wunsch, plus = MM.wunschLaunePlus(s, w);
     if (!MM.wunschKaufen(s)) return;
     konfetti(); ton('kauf');
-    blase('🎉 Du hast dir ' + w.emoji + ' ' + w.name + ' selbst erspart! 🤩 Laune 100!', 'wichtig');
+    blase('🎉 Du hast dir ' + w.emoji + ' ' + w.name + ' selbst erspart! 😊 Laune +' + plus + '!', 'info');
     kopf(); erfolgeZeigen(); speichern();
-    setTimeout(() => wunschWaehlen(true), 1400);
+    setTimeout(() => wunschWaehlen(true), 4000);
     geldwahl();
   }
   function wunschWaehlen(nachKauf) {

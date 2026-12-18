@@ -440,14 +440,21 @@
   };
   E.wunschSetzen = function (s, id) { const w = (E.daten.wuensche || []).find((x) => x.id === id); s.wunsch = w ? Object.assign({}, w) : null; };
   E.wunschBereit = (s) => !!(s.wunsch && !E.zimmerVoll(s) && E.geldDa(s) + 0.001 >= s.wunsch.preis);
+  // Laune durch einen Wunsch: je teurer im Verhältnis zum Taschengeld, desto mehr (v1.7, Manus Feedback)
+  // Bezug = wunschLauneMonate × Taschengeld (8 Monate: mit 10 rund 144 €, Gitarre 150 € = +100, Drachen 25 € = +17)
+  E.wunschLaunePlus = function (s, w) {
+    const r = R(), bezug = Math.max(1, (r.wunschLauneMonate || 8) * (staffelWert(r.taschengeld, E.alter(s), 15) || 15));
+    return Math.max(r.wunschLauneMin || 5, Math.min(100, Math.round(100 * w.preis / bezug)));
+  };
   E.wunschKaufen = function (s) {
     if (!E.wunschBereit(s)) return false;
     const w = s.wunsch; let rest = w.preis;
     const ausTasche = Math.min(Math.max(0, s.tasche), rest); s.tasche = rund(s.tasche - ausTasche); rest -= ausTasche;
     s.gespart = rund(s.gespart - rest);
-    s.laune = klemm(s.laune + (R().wunschLaune || 20), 0, 100);
+    const plus = E.wunschLaunePlus(s, w);
+    s.laune = klemm(s.laune + plus, 0, 100);
     s.verzicht = 0;
-    if (s.akt) { buche(s.akt, 'raus', w.preis, 'Wunsch: ' + w.name); if ((R().wunschLaune || 20) >= 100) s.akt.wunschGekauft = true; }
+    if (s.akt) { buche(s.akt, 'raus', w.preis, 'Wunsch: ' + w.name); s.akt.wunschGekauft = true; }
     E.dingDazu(s, w); s.wunsch = null;
     s.flags.wuensche = (s.flags.wuensche || 0) + 1;
     s.lebenslauf.push({ monat: s.monat, alter: E.alter(s), karte: 'wunsch', titel: 'Wunsch erfüllt', antwort: w.emoji + ' ' + w.name + ' (' + fmt(w.preis) + ')', art: 'sparen' });
